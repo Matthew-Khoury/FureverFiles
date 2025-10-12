@@ -1,6 +1,6 @@
 package com.fureverfiles.service.impl;
 
-import com.fureverfiles.dao.AdopterDao;
+import com.fureverfiles.repository.AdopterRepository;
 import com.fureverfiles.model.Adopter;
 import com.fureverfiles.service.AdopterService;
 import lombok.RequiredArgsConstructor;
@@ -10,11 +10,11 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class AdopterServiceImpl implements AdopterService {
 
-    private final AdopterDao adopterDao;
+    private final AdopterRepository adopterRepository;
 
     @Override
     public String createAdopter(Adopter adopter) {
-        return adopterDao.createAdopter(adopter);
+        return adopterRepository.createAdopter(adopter);
     }
 
     @Override
