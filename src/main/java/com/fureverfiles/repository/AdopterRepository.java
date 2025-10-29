@@ -11,3 +11,6 @@ public interface AdopterRepository extends JpaRepository<Adopter,String> {
 
     Adopter getAdopter(String adopterId);
 }
+
+
+
