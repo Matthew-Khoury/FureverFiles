@@ -22,3 +22,12 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+#Reference : https://www.toptal.com/developers/gitignore/api/maven,intellij
+### Intellij ###
+.idea/*
+out/
+# *.iml
+
+### Maven ###
+target/
