@@ -1,0 +1,16 @@
+# Exported from Render on 2025-10-30T17:42:38Z
+version: "1"
+projects:
+  - name: My project
+    environments:
+      - name: Production
+        databases:
+          - name: FurEverFiles-db
+            databaseName: fureverfiles_db
+            user: fureverfiles_user
+            plan: free
+            region: ohio
+            ipAllowList:
+              - source: 0.0.0.0/0
+                description: everywhere
+            postgresMajorVersion: "17"
