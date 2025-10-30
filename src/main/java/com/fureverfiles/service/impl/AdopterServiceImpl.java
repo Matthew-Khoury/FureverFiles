@@ -13,13 +13,14 @@ public class AdopterServiceImpl implements AdopterService {
     private final AdopterRepository adopterRepository;
 
     @Override
-    public String createAdopter(Adopter adopter) {
-        return adopterRepository.createAdopter(adopter);
+    public Adopter createAdopter(Adopter adopter) {
+        return adopterRepository.save(adopter);
     }
 
     @Override
     public void updateAdopter(Adopter adopter) {
         //TODO implement
+
     }
 
     @Override

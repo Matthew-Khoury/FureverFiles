@@ -13,6 +13,8 @@ public class Session {
 
     @Id
     String sessionId;
+
     StaffRole staffRole;
+
     boolean isActive;
 }

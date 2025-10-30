@@ -15,7 +15,7 @@ public class AdopterController {
     private final AdopterService adopterService;
 
     @PostMapping
-    public String createAdopter(@RequestBody @Valid Adopter adopter) {
+    public Adopter createAdopter(@RequestBody @Valid Adopter adopter) {
         return adopterService.createAdopter(adopter);
     }
 

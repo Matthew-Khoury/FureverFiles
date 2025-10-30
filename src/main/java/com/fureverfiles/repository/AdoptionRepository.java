@@ -1,4 +1,8 @@
 package com.fureverfiles.repository;
 
-public interface AdoptionRepository {
+import com.fureverfiles.repository.custom.AdoptionRepositoryCustom;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface AdoptionRepository extends AdoptionRepositoryCustom {
 }
