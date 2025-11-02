@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.sql.SQLException;
+
 @Controller
 @RequestMapping("/api/adopter")
 @RequiredArgsConstructor
@@ -15,17 +17,22 @@ public class AdopterController {
     private final AdopterService adopterService;
 
     @PostMapping
-    public Adopter createAdopter(@RequestBody @Valid Adopter adopter) {
+    public Adopter createAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
         return adopterService.createAdopter(adopter);
     }
 
     @PutMapping
-    public void updateAdopter(@RequestBody Adopter adopter) {
+    public void updateAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
         adopterService.updateAdopter(adopter);
     }
 
-    @GetMapping("/{adopterID}")
-    public Adopter getAdopter(@PathVariable("adopterID") String adopterId) {
-        return adopterService.getAdopter(adopterId);
+    @GetMapping
+    public Adopter getAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
+        return adopterService.getAdopter(adopter);
+    }
+
+    @DeleteMapping
+    public void deleteAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
+        adopterService.deleteAdopter(adopter);
     }
 }

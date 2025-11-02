@@ -2,12 +2,16 @@ package com.fureverfiles.service;
 
 import com.fureverfiles.model.Adopter;
 
+import java.sql.SQLException;
+
 public interface AdopterService {
 
-    Adopter createAdopter(Adopter adopter);
+    Adopter createAdopter(Adopter adopter) throws SQLException;
 
-    void updateAdopter(Adopter adopter);
+    void updateAdopter(Adopter adopter) throws SQLException;
 
-    Adopter getAdopter(String adopterId);
+    Adopter getAdopter(Adopter adopter) throws SQLException;
+
+    void deleteAdopter(Adopter adopter) throws SQLException;
 
 }
