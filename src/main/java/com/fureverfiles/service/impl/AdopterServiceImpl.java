@@ -21,6 +21,7 @@ public class AdopterServiceImpl implements AdopterService {
                 .orElseGet(() -> adopterRepository.save(adopter));
     }
 
+    @Override
     public void updateAdopter(Adopter updatedData) throws SQLException {
         Adopter existing = adopterRepository
                 .findByNameOrPhone(updatedData.getName(), updatedData.getPhone())

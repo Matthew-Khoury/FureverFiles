@@ -2,6 +2,7 @@ package com.fureverfiles.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,18 +21,22 @@ public class Animal {
     @Id
     String id;
 
+    @NotNull
     String name;
 
+    @NotNull
     String species;
 
     String breed;
 
+    @NotNull
     String sex;
 
     int age;
 
     BigDecimal weight;
 
+    @NotNull
     AnimalStatus animalStatus;
 
     List<String> medicalHistory;
