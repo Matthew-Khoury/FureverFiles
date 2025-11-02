@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -56,5 +57,10 @@ public class AnimalServiceImpl implements AnimalService {
                 .orElseThrow(() -> new SQLException("Animal not found!"));
 
         animalRepository.deleteById(existingAnimal.getId());
+    }
+
+    @Override
+    public List<Animal> getAllAnimals() {
+        return animalRepository.findAll();
     }
 }

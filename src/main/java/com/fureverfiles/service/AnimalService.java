@@ -2,6 +2,7 @@ package com.fureverfiles.service;
 
 import com.fureverfiles.model.Animal;
 import java.sql.SQLException;
+import java.util.List;
 
 public interface AnimalService {
 
@@ -13,4 +14,5 @@ public interface AnimalService {
 
     void deleteAnimal(Animal animal) throws SQLException;
 
+    List<Animal> getAllAnimals();
 }

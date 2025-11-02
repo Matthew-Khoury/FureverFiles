@@ -9,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.sql.SQLException;
+import java.util.List;
 
 @Controller
 @RequestMapping("/api/animal")
@@ -35,5 +36,10 @@ public class AnimalController {
     @DeleteMapping
     public void deleteAnimal(@RequestBody @Valid Animal animal) throws SQLException {
         animalService.deleteAnimal(animal);
+    }
+
+    @GetMapping("/all")
+    public List<Animal> getAllAnimals() {
+        return animalService.getAllAnimals();
     }
 }
