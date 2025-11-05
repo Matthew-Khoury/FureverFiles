@@ -16,6 +16,7 @@ public class AdopterController {
 
     private final AdopterService adopterService;
 
+    @ResponseBody
     @PostMapping
     public Adopter createAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
         return adopterService.createAdopter(adopter);
@@ -26,6 +27,7 @@ public class AdopterController {
         adopterService.updateAdopter(adopter);
     }
 
+    @ResponseBody
     @GetMapping
     public Adopter getAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
         return adopterService.getAdopter(adopter);

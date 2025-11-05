@@ -17,6 +17,7 @@ public class StaffController {
 
     private final StaffService staffService;
 
+    @ResponseBody
     @PostMapping
     public Staff createStaff(@RequestBody @Valid Staff staff) {
         return staffService.createStaff(staff);
@@ -27,6 +28,7 @@ public class StaffController {
         staffService.updateStaff(staff);
     }
 
+    @ResponseBody
     @GetMapping
     public Staff getStaff(@RequestBody @Valid Staff staff) throws SQLException {
         return staffService.getStaff(staff);
@@ -37,6 +39,7 @@ public class StaffController {
         staffService.deleteStaff(userID);
     }
 
+    @ResponseBody
     @GetMapping("/all")
     public List<Staff> getAllStaff() throws SQLException {
         return staffService.getAllStaff();
