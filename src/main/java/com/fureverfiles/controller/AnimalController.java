@@ -18,6 +18,7 @@ public class AnimalController {
 
     private final AnimalService animalService;
 
+    @ResponseBody
     @PostMapping
     public Animal createAnimal(@RequestBody @Valid Animal animal) {
         return animalService.createAnimal(animal);
@@ -28,6 +29,7 @@ public class AnimalController {
         animalService.updateAnimal(animal);
     }
 
+    @ResponseBody
     @GetMapping
     public Animal getAnimal(@RequestBody @Valid Animal animal) throws SQLException {
         return animalService.getAnimal(animal);
@@ -38,9 +40,11 @@ public class AnimalController {
         animalService.deleteAnimal(animal);
     }
 
+    @ResponseBody
     @GetMapping("/all")
     @ResponseBody
     public List<Animal> getAllAnimals() {
         return animalService.getAllAnimals();
     }
+
 }
