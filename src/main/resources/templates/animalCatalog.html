@@ -1,35 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <title>Animal Catalog</title>
-    </head>
-    <body>
-        <div th:replace="~{fragments/header :: header}"></div>
-        <div class="centered-content">
-            <h1>This is the animal catalog!!</h1>
-            <!-- Button trigger modal -->
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAnimalModal">
-                Add animal
-            </button>
-            <!-- add animal pop up-->
-            <div class="modal" id ="addAnimalModal" tabindex="-1">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title">Add animal</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <p>need to insert an add animal form here</p>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="button" class="btn btn-primary">Save changes</button>
-                        </div>
-                    </div>
+<head>
+    <title>Animal Catalog</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="centered-content">
+    <h1>Animal Catalog</h1>
+
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAnimalModal">
+        Add Animal
+    </button>
+
+    <!-- Show Animal Button -->
+    <button id="loadAnimalsBtn" type="button" class="btn btn-success ms-2">
+        Show All Animals
+    </button>
+
+    <!-- Show Animal Table -->
+    <div class="mt-4">
+        <table id="animalTable" class="table table-striped table-bordered" style="display:none;">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Species</th>
+                <th>Breed</th>
+                <th>Sex</th>
+                <th>Age</th>
+                <th>Status</th>
+                <th>Vaccination</th>
+                <th>Location</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Add Animal Modal -->
+    <div class="modal" id="addAnimalModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Animal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Insert Add Animal form here</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save</button>
                 </div>
             </div>
         </div>
-        <div th:replace="~{fragments/footer :: footer}"></div>
-    </body>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<!-- Call API and show table -->
+<script>
+    document.getElementById("loadAnimalsBtn").addEventListener("click", async () => {
+        try {
+            const res = await fetch("http://localhost:8080/api/animal/all");
+            if (!res.ok) throw new Error("Failed to load animals from API");
+
+            const animals = await res.json();
+            const table = document.getElementById("animalTable");
+            const tbody = table.querySelector("tbody");
+            tbody.innerHTML = "";
+
+            animals.forEach(a => {
+                tbody.insertAdjacentHTML("beforeend", `
+                <tr>
+                    <td>${a.id || ""}</td>
+                    <td>${a.name || ""}</td>
+                    <td>${a.species || ""}</td>
+                    <td>${a.breed || ""}</td>
+                    <td>${a.sex || ""}</td>
+                    <td>${a.age ?? ""}</td>
+                    <td>${a.animalStatus || ""}</td>
+                    <td>${a.vaccinationStatus || ""}</td>
+                    <td>${a.location || ""}</td>
+                </tr>
+            `);
+            });
+
+            table.style.display = animals.length ? "table" : "none";
+        } catch (err) {
+            alert("Error: " + err.message);
+        }
+    });
+</script>
+</body>
 </html>

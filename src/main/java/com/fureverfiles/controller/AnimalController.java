@@ -39,6 +39,7 @@ public class AnimalController {
     }
 
     @GetMapping("/all")
+    @ResponseBody
     public List<Animal> getAllAnimals() {
         return animalService.getAllAnimals();
     }
