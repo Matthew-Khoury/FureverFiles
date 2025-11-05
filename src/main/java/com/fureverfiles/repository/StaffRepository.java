@@ -10,9 +10,9 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface StaffRepository extends JpaRepository<Staff, String>, StaffRepositoryCustom {
+public interface StaffRepository extends JpaRepository<Staff, Long>, StaffRepositoryCustom {
 
     @Query("SELECT s FROM Staff s WHERE s.userID = :userID OR LOWER(s.userName) = LOWER(:userName)")
-    Optional<Staff> findByUserIDOrUserName(@Param("userID") String userID, @Param("userName") String userName);
+    Optional<Staff> findByUserIDOrUserName(@Param("userID") Long userID, @Param("userName") String userName);
 
 }

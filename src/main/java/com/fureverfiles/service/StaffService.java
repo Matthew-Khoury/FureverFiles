@@ -14,7 +14,7 @@ public interface StaffService {
 
     Staff getStaff(@Valid Staff staff) throws SQLException;
 
-    void deleteStaff(String userID) throws SQLException;
+    void deleteStaff(Long userID) throws SQLException;
 
     List<Staff> getAllStaff() throws SQLException;
 }

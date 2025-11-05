@@ -71,7 +71,7 @@ public class StaffServiceImpl implements StaffService {
     }
 
     @Override
-    public void deleteStaff(String userID) throws SQLException {
+    public void deleteStaff(Long userID) throws SQLException {
         if (!staffRepository.existsById(userID)) {
             throw new SQLException("Staff with userID " + userID + " not found.");
         }

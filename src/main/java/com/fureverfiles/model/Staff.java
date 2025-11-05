@@ -20,7 +20,7 @@ public class Staff {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    String userID;
+    Long userID;
 
     @NotNull
     String userName;

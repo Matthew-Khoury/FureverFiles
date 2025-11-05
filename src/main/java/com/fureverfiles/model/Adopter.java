@@ -18,7 +18,7 @@ import org.springframework.lang.Nullable;
 public class Adopter {
 
     @Id
-    String id;
+    Long id;
 
     @NotNull
     String name;

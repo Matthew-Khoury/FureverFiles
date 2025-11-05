@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface AdopterRepository extends JpaRepository<Adopter,String>, AdopterRepositoryCustom {
+public interface AdopterRepository extends JpaRepository<Adopter,Long>, AdopterRepositoryCustom {
 
     @Query("SELECT a FROM Adopter a WHERE LOWER(TRIM(a.name)) = LOWER(TRIM(:name)) OR TRIM(a.phone) = TRIM(:phone)")
     Optional<Adopter> findByNameOrPhone(@Param("name") String name, @Param("phone") String phone);

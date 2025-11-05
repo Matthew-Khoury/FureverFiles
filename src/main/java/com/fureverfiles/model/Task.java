@@ -17,7 +17,7 @@ import java.time.LocalDate;
 public class Task {
 
     @Id
-    String id;
+    Long id;
 
     String taskName;
 
@@ -27,6 +27,6 @@ public class Task {
 
     TaskStatus status;
 
-    String assigneeID;
+    Long assigneeID;
 
 }

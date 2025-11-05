@@ -15,7 +15,7 @@ import lombok.Setter;
 public class Session {
 
     @Id
-    String sessionId;
+    Long sessionId;
 
     StaffRole staffRole;
 

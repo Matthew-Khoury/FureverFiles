@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface AnimalRepository extends JpaRepository<Animal, String>, AnimalRepositoryCustom {
+public interface AnimalRepository extends JpaRepository<Animal, Long>, AnimalRepositoryCustom {
 
     @Query("SELECT a FROM Animal a WHERE LOWER(a.name) = LOWER(:name) AND LOWER(a.species) = LOWER(:species)")
     Optional<Animal> findByNameAndSpecies(String name, String species);

@@ -19,7 +19,7 @@ import java.util.List;
 public class Animal {
 
     @Id
-    String id;
+    Long id;
 
     @NotNull
     String name;
