@@ -4,7 +4,7 @@
         <title>Staff Management</title>
     </head>
     <body>
-        <div th:replace="fragments/header :: header"></div>
+        <div th:replace="~{fragments/header :: header}"></div>
         <div class="centered-content">
             <h1>This is the staff page!!</h1>
             <!-- Button trigger modal -->
@@ -30,6 +30,6 @@
                 </div>
             </div>
         </div>
-        <div th:replace="fragments/footer :: footer"></div>
+        <div th:replace="~{fragments/footer :: footer}"></div>
     </body>
 </html>
