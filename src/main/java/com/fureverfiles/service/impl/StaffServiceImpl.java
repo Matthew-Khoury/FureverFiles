@@ -78,7 +78,6 @@ public class StaffServiceImpl implements StaffService {
         staffRepository.deleteById(userID);
     }
 
-
     @Override
     public List<Staff> getAllStaff() {
         return staffRepository.findAll();

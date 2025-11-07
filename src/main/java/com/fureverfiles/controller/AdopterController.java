@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.sql.SQLException;
+import java.util.List;
 
 @Controller
 @RequestMapping("/api/adopter")
@@ -36,5 +37,11 @@ public class AdopterController {
     @DeleteMapping
     public void deleteAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
         adopterService.deleteAdopter(adopter);
+    }
+
+    @ResponseBody
+    @GetMapping("/all")
+    public List<Adopter> getAllAdopters() throws SQLException {
+        return adopterService.getAllAdopters();
     }
 }

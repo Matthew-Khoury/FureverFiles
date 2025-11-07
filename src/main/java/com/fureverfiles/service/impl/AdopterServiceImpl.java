@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -52,4 +53,8 @@ public class AdopterServiceImpl implements AdopterService {
         adopterRepository.deleteById(existingAdopter.getId());
     }
 
+    @Override
+    public List<Adopter> getAllAdopters() {
+        return adopterRepository.findAll();
+    }
 }

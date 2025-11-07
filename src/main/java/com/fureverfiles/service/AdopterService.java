@@ -3,6 +3,7 @@ package com.fureverfiles.service;
 import com.fureverfiles.model.Adopter;
 
 import java.sql.SQLException;
+import java.util.List;
 
 public interface AdopterService {
 
@@ -14,4 +15,5 @@ public interface AdopterService {
 
     void deleteAdopter(Adopter adopter) throws SQLException;
 
+    List<Adopter> getAllAdopters() throws SQLException;
 }
