@@ -36,8 +36,8 @@ public class StaffController {
         return staffService.getStaff(staff);
     }
 
-    @DeleteMapping("/{userID}")
-    public void deleteStaff(@PathVariable Long userID) throws SQLException {
+    @DeleteMapping("/delete")
+    public void deleteStaff(@RequestParam Long userID) throws SQLException {
         staffService.deleteStaff(userID);
     }
 

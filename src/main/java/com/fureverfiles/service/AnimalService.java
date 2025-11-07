@@ -6,13 +6,13 @@ import java.util.List;
 
 public interface AnimalService {
 
-    void createAnimal(Animal animal);
+    void createAnimal(Animal animal) throws SQLException;
 
     void updateAnimal(Animal animal) throws SQLException;
 
-    Animal getAnimal(Animal animal) throws SQLException;
+    Animal getAnimal(Long id) throws SQLException;
 
-    void deleteAnimal(Animal animal) throws SQLException;
+    void deleteAnimal(Long id) throws SQLException;
 
     List<Animal> getAllAnimals();
 }
