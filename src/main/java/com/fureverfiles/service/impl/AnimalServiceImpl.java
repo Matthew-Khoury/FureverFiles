@@ -16,12 +16,12 @@ public class AnimalServiceImpl implements AnimalService {
 
     private final AnimalRepository animalRepository;
 
-    public void createAnimal(Animal animal) {
+    public void createAnimal(Animal animal) throws SQLException {
         Optional<Animal> existing = animalRepository
                 .findByNameAndSpecies(animal.getName(), animal.getSpecies());
 
         if (existing.isPresent()) {
-            throw new IllegalArgumentException("Animal already exists: "
+            throw new SQLException("Animal already exists: "
                     + animal.getName() + " (" + animal.getSpecies() + ")");
         }
 
@@ -57,9 +57,9 @@ public class AnimalServiceImpl implements AnimalService {
     }
 
     @Override
-    public void deleteAnimal(Animal animal) throws SQLException {
+    public void deleteAnimal(Long id) throws SQLException {
         Animal existingAnimal = animalRepository
-                .findByNameAndSpecies(animal.getName(), animal.getSpecies())
+                .findById(id)
                 .orElseThrow(() -> new SQLException("Animal not found!"));
 
         animalRepository.deleteById(existingAnimal.getId());

@@ -31,7 +31,7 @@ public class AnimalController {
                                @RequestParam int animalStatus,
                                @RequestParam int vaccinationStatus,
                                @RequestParam String location,
-                               @RequestParam String medicalHistory) {
+                               @RequestParam String medicalHistory) throws SQLException {
         Animal animal = new Animal();
 
         animal.setId(id);
@@ -63,9 +63,9 @@ public class AnimalController {
         return animalService.getAnimal(animal);
     }
 
-    @DeleteMapping
-    public String deleteAnimal(@RequestBody @Valid Animal animal) throws SQLException {
-        animalService.deleteAnimal(animal);
+    @DeleteMapping("/delete")
+    public String deleteAnimal(@RequestParam Long id) throws SQLException {
+        animalService.deleteAnimal(id);
         return "animalCatalog";
     }
 
