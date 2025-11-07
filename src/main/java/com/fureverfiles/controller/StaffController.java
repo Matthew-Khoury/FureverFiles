@@ -10,7 +10,7 @@ import jakarta.servlet.http.HttpSession;
 import java.util.Optional;
 import java.sql.SQLException;
 import java.util.List;
-import org.springframework.ui.Model;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/api/staff")
@@ -49,8 +49,8 @@ public class StaffController {
     @PostMapping("/login")
     public String login(@RequestParam String username,
                         @RequestParam String password,
-                        Model model,
-                        HttpSession session) {
+                        HttpSession session,
+                        RedirectAttributes redirectAttributes){
 
         Optional<Staff> staffOpt = staffService.login(username, password);
 
@@ -62,16 +62,15 @@ public class StaffController {
             session.setAttribute("currentUserRole", staff.getRole().name());
 
             // Success
+            redirectAttributes.addFlashAttribute("flashMessage", "Welcome " + staff.getName() + "! Role: " + staff.getRole());
+            redirectAttributes.addFlashAttribute("flashType", "success");
+        } else {
+            // Flash error message
+            redirectAttributes.addFlashAttribute("flashMessage", "Invalid username or password");
+            redirectAttributes.addFlashAttribute("flashType", "error");
+        }
 
-            model.addAttribute("flashMessage", "Welcome " + staff.getName() + "! Role: " + staff.getRole());
-            model.addAttribute("flashType", "success");
-            model.addAttribute("currentUserRole", session.getAttribute("currentUserRole"));
-        }
-        else {
-            // Error
-            model.addAttribute("flashMessage", "Invalid username or password");
-            model.addAttribute("flashType", "error");
-        }
-        return "home";
+        // Redirect to home so flash messages appear and header updates
+        return "redirect:/";
     }
 }
