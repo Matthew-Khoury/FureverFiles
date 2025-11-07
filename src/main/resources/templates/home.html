@@ -8,10 +8,23 @@
         <div class="p-3">
             <h1>This is the home page!!</h1>
 
+            <div th:if="${session.currentUserRole == 'VOLUNTEER'}">
+                <p>Welcome, volunteer!</p>
+            </div>
+
+            <div th:if="${session.currentUserRole == 'EMPLOYEE'}">
+                <p>Welcome, employee!</p>
+            </div>
+
+            <div th:if="${session.currentUserRole == 'MANAGEMENT'}">
+                <p>Welcome, management!</p>
+            </div>
+
             <!-- Button trigger modal -->
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginModal">
                 Click to login
             </button>
+
             <!-- login pop up-->
             <div class="modal" id ="loginModal" tabindex="-1">
                 <div class="modal-dialog">
@@ -21,14 +34,19 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-                            <p>
-                                need to insert a login form here <br>
-                                we can make this auto appear with some JavaScript (boo)
-                            </p>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="button" class="btn btn-primary">Save changes</button>
+                            <form method="POST" th:action="@{/api/staff/login}">
+                                <div class="container">
+                                    <label for="username" class="form-label">Username:</label>
+                                    <input type="text" id="username" name="username" class="form-control"/>
+                                    <label for="password" class="form-label">Password:</label>
+                                    <input type="password" id="password" name="password" class="form-control mb-3"/>
+                                    <button type="submit" class="btn btn-primary">Login</button>
+                                    <!-- Error Message -->
+                                    <div th:if="${error}" class="mt-2 text-danger">
+                                        <p th:text="${error}" class="fw-bold"></p>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>

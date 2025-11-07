@@ -5,7 +5,7 @@ import com.fureverfiles.repository.StaffRepository;
 import com.fureverfiles.service.StaffService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
+import java.util.Optional;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
@@ -15,6 +15,11 @@ import java.util.Objects;
 public class StaffServiceImpl implements StaffService {
 
     private final StaffRepository staffRepository;
+
+    // Hardcoded passwords for roles
+    private static final String STAFF_PASSWORD = "staff123";
+    private static final String EMPLOYEE_PASSWORD = "employee456";
+    private static final String MANAGEMENT_PASSWORD = "management789";
 
     @Override
     public Staff createStaff(Staff staff) {
@@ -78,5 +83,25 @@ public class StaffServiceImpl implements StaffService {
     @Override
     public List<Staff> getAllStaff() {
         return staffRepository.findAll();
+    }
+
+    @Override
+    public Optional<Staff> login(String username, String password) {
+        Optional<Staff> staffOpt = staffRepository.findByUserName(username);
+
+        if (staffOpt.isEmpty()) {
+            return Optional.empty(); // Username does not exist
+        }
+
+        Staff staff = staffOpt.get();
+
+        // Check password based on role
+        boolean passwordMatches = switch (staff.getRole()) {
+            case VOLUNTEER -> STAFF_PASSWORD.equals(password);
+            case EMPLOYEE -> EMPLOYEE_PASSWORD.equals(password);
+            case MANAGER -> MANAGEMENT_PASSWORD.equals(password);
+        };
+
+        return passwordMatches ? Optional.of(staff) : Optional.empty();
     }
 }
