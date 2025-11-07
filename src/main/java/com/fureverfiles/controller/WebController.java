@@ -40,4 +40,8 @@ public class WebController {
 
         return "home";
     }
+    @GetMapping(value = "/error")
+    public String error() {
+        return "error";
+    }
 }
