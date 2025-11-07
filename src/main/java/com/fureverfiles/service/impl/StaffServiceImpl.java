@@ -17,7 +17,7 @@ public class StaffServiceImpl implements StaffService {
     private final StaffRepository staffRepository;
 
     // Hardcoded passwords for roles
-    private static final String STAFF_PASSWORD = "staff123";
+    private static final String VOLUNTEER_PASSWORD = "volunteer123";
     private static final String EMPLOYEE_PASSWORD = "employee456";
     private static final String MANAGEMENT_PASSWORD = "management789";
 
@@ -97,7 +97,7 @@ public class StaffServiceImpl implements StaffService {
 
         // Check password based on role
         boolean passwordMatches = switch (staff.getRole()) {
-            case VOLUNTEER -> STAFF_PASSWORD.equals(password);
+            case VOLUNTEER -> VOLUNTEER_PASSWORD.equals(password);
             case EMPLOYEE -> EMPLOYEE_PASSWORD.equals(password);
             case MANAGER -> MANAGEMENT_PASSWORD.equals(password);
         };
