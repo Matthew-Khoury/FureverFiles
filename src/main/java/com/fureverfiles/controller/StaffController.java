@@ -51,6 +51,7 @@ public class StaffController {
                         @RequestParam String password,
                         Model model,
                         HttpSession session) {
+
         Optional<Staff> staffOpt = staffService.login(username, password);
 
         if (staffOpt.isPresent()) {
@@ -60,11 +61,17 @@ public class StaffController {
             session.setAttribute("currentUserName", staff.getName());
             session.setAttribute("currentUserRole", staff.getRole().name());
 
-            model.addAttribute("success", "Welcome " + staff.getName() + "! Role: " + staff.getRole());
-            return "redirect:/"; // Refresh page on success
-        } else {
-            model.addAttribute("error", "Invalid username or password");
-            return "home"; // Stay on page and show error in modal
+            // Success
+
+            model.addAttribute("flashMessage", "Welcome " + staff.getName() + "! Role: " + staff.getRole());
+            model.addAttribute("flashType", "success");
+            model.addAttribute("currentUserRole", session.getAttribute("currentUserRole"));
         }
+        else {
+            // Error
+            model.addAttribute("flashMessage", "Invalid username or password");
+            model.addAttribute("flashType", "error");
+        }
+        return "home";
     }
 }

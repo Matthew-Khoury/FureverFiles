@@ -41,10 +41,6 @@
                                     <label for="password" class="form-label">Password:</label>
                                     <input type="password" id="password" name="password" class="form-control mb-3"/>
                                     <button type="submit" class="btn btn-primary">Login</button>
-                                    <!-- Error Message -->
-                                    <div th:if="${error}" class="mt-2 text-danger">
-                                        <p th:text="${error}" class="fw-bold"></p>
-                                    </div>
                                 </div>
                             </form>
                         </div>
@@ -58,7 +54,7 @@
                     Logout
                 </button>
             </form>
-            
+
         </div>
         <div th:replace="~{fragments/footer :: footer}"></div>
     </body>
