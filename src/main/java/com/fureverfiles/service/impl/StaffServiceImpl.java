@@ -56,9 +56,6 @@ public class StaffServiceImpl implements StaffService {
         if (existing.isNotificationOptIn() != updatedStaff.isNotificationOptIn()) {
             existing.setNotificationOptIn(updatedStaff.isNotificationOptIn());
         }
-        if (!Objects.equals(existing.getSession(), updatedStaff.getSession())) {
-            existing.setSession(updatedStaff.getSession());
-        }
 
         staffRepository.save(existing);
     }
