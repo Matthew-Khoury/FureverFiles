@@ -5,20 +5,28 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class WebController {
-   @GetMapping(value = "/")
-   public String home() {
-       return "home";
+
+    @GetMapping(value = "/")
+    public String home() {
+        return "home";
    }
+
     @GetMapping(value = "/animalCatalog")
     public String animalCatalog() {
         return "animalCatalog";
     }
+
     @GetMapping(value = "/taskList")
     public String taskList() {
         return "taskList";
     }
+
     @GetMapping(value = "/staffManagement")
     public String staffManagement() {
         return "staffManagement";
+    }
+    @GetMapping(value = "/adopterManagement")
+    public String adopterManagement() {
+        return "adopterManagement";
     }
 }
