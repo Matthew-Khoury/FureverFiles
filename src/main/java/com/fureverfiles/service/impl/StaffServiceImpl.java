@@ -19,7 +19,7 @@ public class StaffServiceImpl implements StaffService {
     // Hardcoded passwords for roles
     private static final String VOLUNTEER_PASSWORD = "volunteer123";
     private static final String EMPLOYEE_PASSWORD = "employee456";
-    private static final String MANAGEMENT_PASSWORD = "management789";
+    private static final String MANAGER_PASSWORD = "manager789";
 
     @Override
     public Staff createStaff(Staff staff) {
@@ -99,7 +99,7 @@ public class StaffServiceImpl implements StaffService {
         boolean passwordMatches = switch (staff.getRole()) {
             case VOLUNTEER -> VOLUNTEER_PASSWORD.equals(password);
             case EMPLOYEE -> EMPLOYEE_PASSWORD.equals(password);
-            case MANAGER -> MANAGEMENT_PASSWORD.equals(password);
+            case MANAGER -> MANAGER_PASSWORD.equals(password);
         };
 
         return passwordMatches ? Optional.of(staff) : Optional.empty();
