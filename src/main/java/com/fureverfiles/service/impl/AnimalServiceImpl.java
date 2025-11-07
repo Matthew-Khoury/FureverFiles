@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -15,11 +16,16 @@ public class AnimalServiceImpl implements AnimalService {
 
     private final AnimalRepository animalRepository;
 
-    @Override
-    public Animal createAnimal(Animal animal) {
-        return animalRepository
-                .findByNameAndSpecies(animal.getName(), animal.getSpecies())
-                .orElseGet(() -> animalRepository.save(animal));
+    public void createAnimal(Animal animal) {
+        Optional<Animal> existing = animalRepository
+                .findByNameAndSpecies(animal.getName(), animal.getSpecies());
+
+        if (existing.isPresent()) {
+            throw new IllegalArgumentException("Animal already exists: "
+                    + animal.getName() + " (" + animal.getSpecies() + ")");
+        }
+
+        animalRepository.save(animal);
     }
 
     @Override

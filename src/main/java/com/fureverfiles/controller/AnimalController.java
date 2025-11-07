@@ -52,8 +52,9 @@ public class AnimalController {
     }
 
     @PutMapping
-    public void updateAnimal(@RequestBody @Valid Animal animal) throws SQLException {
+    public String updateAnimal(@RequestBody @Valid Animal animal) throws SQLException {
         animalService.updateAnimal(animal);
+        return "animalCatalog";
     }
 
     @ResponseBody
@@ -63,8 +64,9 @@ public class AnimalController {
     }
 
     @DeleteMapping
-    public void deleteAnimal(@RequestBody @Valid Animal animal) throws SQLException {
+    public String deleteAnimal(@RequestBody @Valid Animal animal) throws SQLException {
         animalService.deleteAnimal(animal);
+        return "animalCatalog";
     }
 
     @ResponseBody

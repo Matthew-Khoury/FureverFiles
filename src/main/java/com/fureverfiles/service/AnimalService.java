@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface AnimalService {
 
-    Animal createAnimal(Animal animal);
+    void createAnimal(Animal animal);
 
     void updateAnimal(Animal animal) throws SQLException;
 
