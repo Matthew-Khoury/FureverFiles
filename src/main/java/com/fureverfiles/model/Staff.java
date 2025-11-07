@@ -3,19 +3,13 @@ package com.fureverfiles.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
-import lombok.experimental.SuperBuilder;
-
 import java.time.LocalDateTime;
 
-@Inheritance(strategy = InheritanceType.JOINED)
 @Getter
 @Setter
 @AllArgsConstructor
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 @Entity
-@SuperBuilder
-@ToString
-@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Staff {
 
     @Id
