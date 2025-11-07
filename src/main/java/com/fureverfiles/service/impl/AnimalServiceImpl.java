@@ -18,7 +18,7 @@ public class AnimalServiceImpl implements AnimalService {
 
     public void createAnimal(Animal animal) throws SQLException {
         Optional<Animal> existing = animalRepository
-                .findByNameAndSpecies(animal.getName(), animal.getSpecies());
+                .findById(animal.getId());
 
         if (existing.isPresent()) {
             throw new SQLException("Animal already exists: "
@@ -31,7 +31,7 @@ public class AnimalServiceImpl implements AnimalService {
     @Override
     public void updateAnimal(Animal animal) throws SQLException {
         Animal existing = animalRepository
-                .findByNameAndSpecies(animal.getName(), animal.getSpecies())
+                .findById(animal.getId())
                 .orElseThrow(() -> new SQLException("Animal not found!"));
 
         // Update fields
@@ -50,9 +50,9 @@ public class AnimalServiceImpl implements AnimalService {
     }
 
     @Override
-    public Animal getAnimal(Animal animal) throws SQLException {
+    public Animal getAnimal(Long id) throws SQLException {
         return animalRepository
-                .findByNameAndSpecies(animal.getName(), animal.getSpecies())
+                .findById(id)
                 .orElseThrow(() -> new SQLException("Animal Not Found!"));
     }
 

@@ -10,7 +10,7 @@ public interface AnimalService {
 
     void updateAnimal(Animal animal) throws SQLException;
 
-    Animal getAnimal(Animal animal) throws SQLException;
+    Animal getAnimal(Long id) throws SQLException;
 
     void deleteAnimal(Long id) throws SQLException;
 
