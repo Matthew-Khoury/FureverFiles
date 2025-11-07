@@ -43,11 +43,57 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <p>Insert Add Animal form here</p>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary">Save</button>
+                        <form method="POST" th:action="@{/api/animal/create}">
+                            <div class="container">
+                                <label for="id" class="form-label">ID:</label>
+                                <input type="number" id="id" name="id" class="form-control mb-2" required/>
+
+                                <label for="name" class="form-label">Name:</label>
+                                <input type="text" id="name" name="name" class="form-control" required/>
+
+                                <label for="species" class="form-label">Species:</label>
+                                <select id="species" name="species" class="form-select" required>
+                                    <option value="Dog">Dog</option>
+                                    <option value="Cat">Cat</option>
+                                </select>
+
+                                <label for="breed" class="form-label">Breed:</label>
+                                <input type="text" id="breed" name="breed" class="form-control" required/>
+
+                                <label for="sex" class="form-label">Sex:</label>
+                                <select id="sex" name="sex" class="form-select" required>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+
+                                <label for="age" class="form-label">Age:</label>
+                                <input type="number" id="age" name="age" class="form-control" required/>
+
+                                <label for="weight" class="form-label">Weight:</label>
+                                <input type="number" step="0.01" id="weight" name="weight" class="form-control" required/>
+
+                                <label for="animalStatus" class="form-label">Status:</label>
+                                <select id="animalStatus" name="animalStatus" class="form-select" required>
+                                    <option value=0>Available</option>
+                                    <option value=1>Adopted</option>
+                                    <option value=2>On Hold</option>
+                                </select>
+
+                                <label for="vaccinationStatus" class="form-label">Vaccination Status:</label>
+                                <select id="vaccinationStatus" name="vaccinationStatus" class="form-select" required>
+                                    <option value=0>Up to date</option>
+                                    <option value=1>Pending</option>
+                                </select>
+
+                                <label for="location" class="form-label">Location:</label>
+                                <input type="text" id="location" name="location" class="form-control" required/>
+
+                                <label for="medicalHistory" class="form-label">Medical History (comma-separated):</label>
+                                <textarea id="medicalHistory" name="medicalHistory" class="form-control" required></textarea>
+
+                                <button type="submit" class="btn btn-primary mt-3">Add Animal</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
