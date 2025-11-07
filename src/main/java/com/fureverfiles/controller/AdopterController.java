@@ -1,6 +1,7 @@
 package com.fureverfiles.controller;
 
 import com.fureverfiles.model.Adopter;
+import com.fureverfiles.model.ApplicationStatus;
 import com.fureverfiles.service.AdopterService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -17,15 +18,31 @@ public class AdopterController {
 
     private final AdopterService adopterService;
 
-    @ResponseBody
     @PostMapping
-    public Adopter createAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
-        return adopterService.createAdopter(adopter);
+    public String createAdopter(@RequestParam Long id,
+                                @RequestParam String name,
+                                @RequestParam String address,
+                                @RequestParam String email,
+                                @RequestParam String phone,
+                                @RequestParam String historyNotes,
+                                @RequestParam int status) throws SQLException {
+        Adopter adopter = new Adopter();
+        adopter.setId(id);
+        adopter.setName(name);
+        adopter.setAddress(address);
+        adopter.setEmail(email);
+        adopter.setPhone(phone);
+        adopter.setHistoryNotes(historyNotes);
+        adopter.setStatus(ApplicationStatus.values()[status]);
+
+        adopterService.createAdopter(adopter);
+
+        return "adopterCatalog"; // TODO delete this comment once the adopterCatalog is created
     }
 
     @PutMapping
     public void updateAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
-        adopterService.updateAdopter(adopter);
+        adopterService.updateAdopter(adopter); // TODO note for myself MBK
     }
 
     @ResponseBody
