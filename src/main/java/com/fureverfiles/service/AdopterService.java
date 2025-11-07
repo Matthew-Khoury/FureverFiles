@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface AdopterService {
 
-    Adopter createAdopter(Adopter adopter) throws SQLException;
+    void createAdopter(Adopter adopter) throws SQLException;
 
     void updateAdopter(Adopter adopter) throws SQLException;
 

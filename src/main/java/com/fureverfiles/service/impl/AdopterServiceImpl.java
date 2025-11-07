@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -16,10 +17,16 @@ public class AdopterServiceImpl implements AdopterService {
     private final AdopterRepository adopterRepository;
 
     @Override
-    public Adopter createAdopter(Adopter adopter) {
-        return adopterRepository
-                .findByNameOrPhone(adopter.getName(), adopter.getPhone())
-                .orElseGet(() -> adopterRepository.save(adopter));
+    public void createAdopter(Adopter adopter) throws SQLException {
+        Optional<Adopter> existing = adopterRepository
+                .findById(adopter.getId());
+
+        if (existing.isPresent()) {
+            throw new SQLException("Adopter already exists: "
+                    + adopter.getId() + " (" + adopter.getName() + ")");
+        }
+
+        adopterRepository.save(adopter);
     }
 
     @Override
