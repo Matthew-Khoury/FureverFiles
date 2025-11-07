@@ -37,8 +37,4 @@ public class Staff {
 
     boolean notificationOptIn;
 
-    @ManyToOne
-    @JoinColumn(name = "session_session_id")
-    Session session;
-
 }
