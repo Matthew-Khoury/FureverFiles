@@ -59,7 +59,7 @@
                             <input type="text" id="addName" name="name" class="form-control" required/>
 
                             <label for="addEmail" class="form-label">Email:</label>
-                            <input type="addEmail" id="addEmail" name="email" class="form-control" required/>
+                            <input type="email" id="addEmail" name="email" class="form-control" required/>
 
                             <label for="addPhone" class="form-label">Phone:</label>
                             <input type="tel" id="addPhone" name="phone" class="form-control" required/>
@@ -77,7 +77,7 @@
                                 <option value="false">No</option>
                             </select>
 
-                            <button type="submit" class="btn btn-primary mt-3">Add Animal</button>
+                            <button type="submit" class="btn btn-primary mt-3">Add Staff</button>
                         </div>
                     </form>
                 </div>
@@ -105,7 +105,7 @@
                             <input type="text" id="updateName" name="name" class="form-control" required/>
 
                             <label for="updateEmail" class="form-label">Email:</label>
-                            <input type="updateEmail" id="updateEmail" name="email" class="form-control"
+                            <input type="email" id="updateEmail" name="email" class="form-control"
                                    required/>
 
                             <label for="updatePhone" class="form-label">Phone:</label>
@@ -142,7 +142,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form method="POST" th:action="@{/api/staff/update}">
+                    <form method="POST" th:action="@{/api/staff/delete}">
                         <div class="container">
                             <label for="deleteUserID" class="form-label">User ID:</label>
                             <input type="number" id="deleteUserID" name="userID" class="form-control mb-2"
