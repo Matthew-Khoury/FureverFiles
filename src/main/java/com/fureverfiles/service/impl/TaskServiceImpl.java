@@ -36,7 +36,7 @@ public class TaskServiceImpl implements TaskService {
     public void updateTask(Task task) throws SQLException {
         Task existing = taskRepository
                 .findById(task.getId())
-                .orElseThrow(() -> new SQLException("Task already exists: "
+                .orElseThrow(() -> new SQLException("Task not found: "
                         + task.getId() + ": " + task.getTaskDescription()));
 
         // Update fields

@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import java.util.Optional;
 import java.sql.SQLException;
 import java.util.List;
-import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -22,67 +21,52 @@ public class StaffServiceImpl implements StaffService {
     private static final String MANAGER_PASSWORD = "manager789";
 
     @Override
-    public Staff createStaff(Staff staff) {
-        return staffRepository
-                .findByUserIDOrUserName(staff.getUserID(), staff.getUserName())
-                .orElseGet(() -> staffRepository.save(staff));
+    public List<Staff> getAllStaff() {
+        return staffRepository.findAll();
+    }
+
+    public void createStaff(Staff staff) throws SQLException {
+        Optional<Staff> existing = staffRepository.findById(staff.getUserID());
+
+        if (existing.isPresent()) {
+            throw new SQLException("Staff already exists: "
+                    + staff.getName() + ": " + staff.getUserName());
+        }
+
+        staffRepository.save(staff);
     }
 
     @Override
-    public void updateStaff(Staff updatedStaff) throws SQLException {
-        Staff existing = staffRepository.findById(updatedStaff.getUserID())
-                .orElseThrow(() -> new SQLException("Staff with userID " + updatedStaff.getUserID() + " not found"));
+    public void updateStaff(Staff staff) throws SQLException {
+        Staff existing = staffRepository
+                .findById(staff.getUserID())
+                .orElseThrow(() -> new SQLException("Staff not found by userID: " + staff.getUserID()));
 
-        // Compare and update only changed fields
-        if (!Objects.equals(existing.getUserName(), updatedStaff.getUserName())) {
-            existing.setUserName(updatedStaff.getUserName());
-        }
-        if (!Objects.equals(existing.getName(), updatedStaff.getName())) {
-            existing.setName(updatedStaff.getName());
-        }
-        if (!Objects.equals(existing.getEmail(), updatedStaff.getEmail())) {
-            existing.setEmail(updatedStaff.getEmail());
-        }
-        if (!Objects.equals(existing.getPhone(), updatedStaff.getPhone())) {
-            existing.setPhone(updatedStaff.getPhone());
-        }
-        if (existing.getRole() != updatedStaff.getRole()) {
-            existing.setRole(updatedStaff.getRole());
-        }
-        if (!Objects.equals(existing.getLastLogin(), updatedStaff.getLastLogin())) {
-            existing.setLastLogin(updatedStaff.getLastLogin());
-        }
-        if (!Objects.equals(existing.getCurrentAction(), updatedStaff.getCurrentAction())) {
-            existing.setCurrentAction(updatedStaff.getCurrentAction());
-        }
-        if (!Objects.equals(existing.getErrorMessage(), updatedStaff.getErrorMessage())) {
-            existing.setErrorMessage(updatedStaff.getErrorMessage());
-        }
-        if (existing.isNotificationOptIn() != updatedStaff.isNotificationOptIn()) {
-            existing.setNotificationOptIn(updatedStaff.isNotificationOptIn());
-        }
+        // Update fields
+        existing.setName(staff.getName());
+        existing.setPhone(staff.getPhone());
+        existing.setRole(staff.getRole());
+        existing.setCurrentAction(staff.getCurrentAction());
+        existing.setErrorMessage(staff.getErrorMessage());
+        existing.setNotificationOptIn(staff.isNotificationOptIn());
 
         staffRepository.save(existing);
     }
 
     @Override
-    public Staff getStaff(Staff staff) throws SQLException {
+    public Staff getStaff(Long userID) throws SQLException {
         return staffRepository
-                .findByUserIDOrUserName(staff.getUserID(), staff.getUserName())
-                .orElseThrow(() -> new SQLException("Staff with userID " + staff.getUserID() + " not found"));
+                .findById(userID)
+                .orElseThrow(() -> new SQLException("Staff not found by userID: " + userID));
     }
 
     @Override
     public void deleteStaff(Long userID) throws SQLException {
-        if (!staffRepository.existsById(userID)) {
-            throw new SQLException("Staff with userID " + userID + " not found.");
-        }
-        staffRepository.deleteById(userID);
-    }
+        Staff existingStaff = staffRepository
+                .findById(userID)
+                .orElseThrow(() -> new SQLException("Staff not found by userID: " + userID));
 
-    @Override
-    public List<Staff> getAllStaff() {
-        return staffRepository.findAll();
+        staffRepository.deleteById(existingStaff.getUserID());
     }
 
     @Override

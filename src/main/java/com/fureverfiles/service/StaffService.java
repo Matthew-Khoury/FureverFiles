@@ -1,22 +1,22 @@
 package com.fureverfiles.service;
 
 import com.fureverfiles.model.Staff;
-import jakarta.validation.Valid;
+
 import java.util.Optional;
 import java.sql.SQLException;
 import java.util.List;
 
 public interface StaffService {
 
-    Staff createStaff(@Valid Staff staff);
+    List<Staff> getAllStaff();
 
-    void updateStaff(@Valid Staff staff) throws SQLException;
+    void createStaff(Staff staff) throws SQLException;
 
-    Staff getStaff(@Valid Staff staff) throws SQLException;
+    void updateStaff(Staff staff) throws SQLException;
 
-    void deleteStaff(Long userID) throws SQLException;
+    Staff getStaff(Long id) throws SQLException;
 
-    List<Staff> getAllStaff() throws SQLException;
+    void deleteStaff(Long id) throws SQLException;
 
     Optional<Staff> login(String userName, String password);
 }

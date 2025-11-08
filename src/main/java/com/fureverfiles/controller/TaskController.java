@@ -68,7 +68,7 @@ public class TaskController {
     }
 
     @PostMapping("/delete")
-    public String deleteAnimal(@RequestParam Long id) throws SQLException {
+    public String deleteTask(@RequestParam Long id) throws SQLException {
         taskService.deleteTask(id);
         return "taskCatalog";
     }
