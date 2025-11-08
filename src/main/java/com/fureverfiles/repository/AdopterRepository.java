@@ -15,4 +15,5 @@ public interface AdopterRepository extends JpaRepository<Adopter,Long>, AdopterR
     @Query("SELECT a FROM Adopter a WHERE LOWER(TRIM(a.name)) = LOWER(TRIM(:name)) OR TRIM(a.phone) = TRIM(:phone)")
     Optional<Adopter> findByNameOrPhone(@Param("name") String name, @Param("phone") String phone);
 
+    Long id(Long id);
 }

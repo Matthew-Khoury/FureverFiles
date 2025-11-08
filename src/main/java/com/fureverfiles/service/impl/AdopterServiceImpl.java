@@ -30,16 +30,19 @@ public class AdopterServiceImpl implements AdopterService {
     }
 
     @Override
-    public void updateAdopter(Adopter updatedData) throws SQLException {
+    public void updateAdopter(Adopter adopter) throws SQLException {
         Adopter existing = adopterRepository
-                .findByNameOrPhone(updatedData.getName(), updatedData.getPhone())
-                .orElseThrow(() -> new SQLException("Adopter not found by name or phone"));
+                .findById(adopter.getId())
+                .orElseThrow(() -> new SQLException("Adopter not found by  id: " + adopter.getId()));
 
         // Update fields
-        existing.setAddress(updatedData.getAddress());
-        existing.setEmail(updatedData.getEmail());
-        existing.setHistoryNotes(updatedData.getHistoryNotes());
-        existing.setStatus(updatedData.getStatus());
+        existing.setId(adopter.getId());
+        existing.setName(adopter.getName());
+        existing.setAddress(adopter.getAddress());
+        existing.setEmail(adopter.getEmail());
+        existing.setPhone(adopter.getPhone());
+        existing.setHistoryNotes(adopter.getHistoryNotes());
+        existing.setStatus(adopter.getStatus());
 
         adopterRepository.save(existing);
     }
@@ -48,14 +51,14 @@ public class AdopterServiceImpl implements AdopterService {
     public Adopter getAdopter(Adopter adopter) throws SQLException {
         return adopterRepository
                 .findByNameOrPhone(adopter.getName(), adopter.getPhone())
-                .orElseThrow(() -> new SQLException("Adopter not found by name or phone"));
+                .orElseThrow(() -> new SQLException("Adopter not found by id: " + adopter.getId()));
     }
 
     @Override
-    public void deleteAdopter(Adopter adopter) throws SQLException {
+    public void deleteAdopter(Long id) throws SQLException {
         Adopter existingAdopter = adopterRepository
-                .findByNameOrPhone(adopter.getName(), adopter.getPhone())
-                .orElseThrow(() -> new SQLException("Adopter not found by name or phone"));
+                .findById(id)
+                .orElseThrow(() -> new SQLException("Adopter not found by id: " + id));
 
         adopterRepository.deleteById(existingAdopter.getId());
     }

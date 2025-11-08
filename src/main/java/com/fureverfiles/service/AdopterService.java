@@ -13,7 +13,7 @@ public interface AdopterService {
 
     Adopter getAdopter(Adopter adopter) throws SQLException;
 
-    void deleteAdopter(Adopter adopter) throws SQLException;
+    void deleteAdopter(Long adopter) throws SQLException;
 
     List<Adopter> getAllAdopters() throws SQLException;
 }

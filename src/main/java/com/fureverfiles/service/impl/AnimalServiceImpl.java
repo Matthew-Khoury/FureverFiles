@@ -32,7 +32,7 @@ public class AnimalServiceImpl implements AnimalService {
     public void updateAnimal(Animal animal) throws SQLException {
         Animal existing = animalRepository
                 .findById(animal.getId())
-                .orElseThrow(() -> new SQLException("Animal not found!"));
+                .orElseThrow(() -> new SQLException("Animal not found by id: " + animal.getId()));
 
         // Update fields
         existing.setName(animal.getName());
@@ -53,14 +53,14 @@ public class AnimalServiceImpl implements AnimalService {
     public Animal getAnimal(Long id) throws SQLException {
         return animalRepository
                 .findById(id)
-                .orElseThrow(() -> new SQLException("Animal Not Found!"));
+                .orElseThrow(() -> new SQLException("Animal not found by id: " + id));
     }
 
     @Override
     public void deleteAnimal(Long id) throws SQLException {
         Animal existingAnimal = animalRepository
                 .findById(id)
-                .orElseThrow(() -> new SQLException("Animal not found!"));
+                .orElseThrow(() -> new SQLException("Animal not found by id: " + id));
 
         animalRepository.deleteById(existingAnimal.getId());
     }

@@ -18,7 +18,7 @@ public class AdopterController {
 
     private final AdopterService adopterService;
 
-    @PostMapping
+    @PostMapping("/create")
     public String createAdopter(@RequestParam Long id,
                                 @RequestParam String name,
                                 @RequestParam String address,
@@ -40,9 +40,26 @@ public class AdopterController {
         return "adopterCatalog"; // TODO delete this comment once the adopterCatalog is created
     }
 
-    @PutMapping
-    public void updateAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
-        adopterService.updateAdopter(adopter); // TODO note for myself MBK
+    @PostMapping("/update")
+    public String updateAdopter(@RequestParam Long id,
+                              @RequestParam String name,
+                              @RequestParam String address,
+                              @RequestParam String email,
+                              @RequestParam String phone,
+                              @RequestParam String historyNotes,
+                              @RequestParam int status) throws SQLException {
+        Adopter adopter = new Adopter();
+        adopter.setId(id);
+        adopter.setName(name);
+        adopter.setAddress(address);
+        adopter.setEmail(email);
+        adopter.setPhone(phone);
+        adopter.setHistoryNotes(historyNotes);
+        adopter.setStatus(ApplicationStatus.values()[status]);
+
+        adopterService.updateAdopter(adopter);
+
+        return "adopterCatalog";
     }
 
     @ResponseBody
@@ -51,9 +68,10 @@ public class AdopterController {
         return adopterService.getAdopter(adopter);
     }
 
-    @DeleteMapping
-    public void deleteAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
-        adopterService.deleteAdopter(adopter);
+    @PostMapping("/delete")
+    public String deleteAdopter(@RequestParam Long id) throws SQLException {
+        adopterService.deleteAdopter(id);
+        return "adopterCatalog";
     }
 
     @ResponseBody

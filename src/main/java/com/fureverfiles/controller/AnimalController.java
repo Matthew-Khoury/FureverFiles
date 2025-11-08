@@ -50,7 +50,7 @@ public class AnimalController {
         return "animalCatalog";
     }
 
-    @PutMapping("/update")
+    @PostMapping("/update")
     public String updateAnimal(@RequestParam Long id,
                                @RequestParam String name,
                                @RequestParam String species,
@@ -87,7 +87,7 @@ public class AnimalController {
         return animalService.getAnimal(id);
     }
 
-    @DeleteMapping("/delete")
+    @PostMapping("/delete")
     public String deleteAnimal(@RequestParam Long id) throws SQLException {
         animalService.deleteAnimal(id);
         return "animalCatalog";
