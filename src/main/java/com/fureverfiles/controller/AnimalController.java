@@ -1,17 +1,14 @@
 package com.fureverfiles.controller;
 
-import com.fureverfiles.model.AnimalStatus;
-import com.fureverfiles.model.VaccinationStatus;
 import com.fureverfiles.model.Animal;
 import com.fureverfiles.service.AnimalService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import java.math.BigDecimal;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
+
 @Controller
 @RequestMapping("/api/animal")
 @RequiredArgsConstructor
@@ -19,78 +16,29 @@ public class AnimalController {
 
     private final AnimalService animalService;
 
+    @GetMapping
+    public String showAnimalCatalog(Model model) {
+        model.addAttribute("animals", animalService.getAllAnimals());
+        model.addAttribute("animal", new Animal());
+        return "animalCatalog"; // Thymeleaf template
+    }
+
     @PostMapping("/create")
-    public String createAnimal(@RequestParam Long id,
-                               @RequestParam String name,
-                               @RequestParam String species,
-                               @RequestParam String breed,
-                               @RequestParam String sex,
-                               @RequestParam int age,
-                               @RequestParam BigDecimal weight,
-                               @RequestParam int animalStatus,
-                               @RequestParam int vaccinationStatus,
-                               @RequestParam String location,
-                               @RequestParam String medicalHistory) throws SQLException {
-        Animal animal = new Animal();
-
-        animal.setId(id);
-        animal.setName(name);
-        animal.setSpecies(species);
-        animal.setBreed(breed);
-        animal.setSex(sex);
-        animal.setAge(age);
-        animal.setWeight(weight);
-        animal.setAnimalStatus(AnimalStatus.values()[animalStatus]);
-        animal.setVaccinationStatus(VaccinationStatus.values()[vaccinationStatus]);
-        animal.setLocation(location);
-        animal.setMedicalHistory(medicalHistory != null ? Arrays.asList(medicalHistory.split(",")) : new ArrayList<>());
-
+    public String createAnimal(@ModelAttribute Animal animal) throws SQLException {
         animalService.createAnimal(animal);
-        // refresh the page so it shows the new pet
-        return "animalCatalog";
+        return "redirect:/api/animal";
     }
 
     @PostMapping("/update")
-    public String updateAnimal(@RequestParam Long id,
-                               @RequestParam String name,
-                               @RequestParam String species,
-                               @RequestParam String breed,
-                               @RequestParam String sex,
-                               @RequestParam int age,
-                               @RequestParam BigDecimal weight,
-                               @RequestParam int animalStatus,
-                               @RequestParam int vaccinationStatus,
-                               @RequestParam String location,
-                               @RequestParam String medicalHistory) throws SQLException {
-        Animal animal = new Animal();
-
-        animal.setId(id);
-        animal.setName(name);
-        animal.setSpecies(species);
-        animal.setBreed(breed);
-        animal.setSex(sex);
-        animal.setAge(age);
-        animal.setWeight(weight);
-        animal.setAnimalStatus(AnimalStatus.values()[animalStatus]);
-        animal.setVaccinationStatus(VaccinationStatus.values()[vaccinationStatus]);
-        animal.setLocation(location);
-        animal.setMedicalHistory(medicalHistory != null ? Arrays.asList(medicalHistory.split(",")) : new ArrayList<>());
-
+    public String updateAnimal(@ModelAttribute Animal animal) throws SQLException {
         animalService.updateAnimal(animal);
-        // refresh the page so it shows the updated pet
-        return "animalCatalog";
-    }
-
-    @ResponseBody
-    @GetMapping
-    public Animal getAnimal(@RequestParam Long id) throws SQLException {
-        return animalService.getAnimal(id);
+        return "redirect:/api/animal";
     }
 
     @PostMapping("/delete")
     public String deleteAnimal(@RequestParam Long id) throws SQLException {
         animalService.deleteAnimal(id);
-        return "animalCatalog";
+        return "redirect:/api/animal";
     }
 
     @ResponseBody
@@ -98,5 +46,4 @@ public class AnimalController {
     public List<Animal> getAllAnimals() {
         return animalService.getAllAnimals();
     }
-
 }

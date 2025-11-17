@@ -23,6 +23,7 @@ public class Staff {
 
     String phone;
 
+    @Enumerated(EnumType.STRING)
     StaffRole role;
 
     LocalDateTime lastLogin;

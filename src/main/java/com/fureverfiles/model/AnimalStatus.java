@@ -8,7 +8,8 @@ public enum AnimalStatus {
 
     AVAILABLE("Animal is available for adoption"),
     NOT_AVAILABLE("Animal is not available for adoption"),
-    MEDICAL("Animal is undergoing medical treatment");
+    ADOPTED("Animal is not available for adoption"),
+    ON_HOLD("Animal is undergoing medical treatment");
 
     @Getter
     private final String description;

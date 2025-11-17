@@ -7,7 +7,7 @@ import lombok.Getter;
 public enum VaccinationStatus {
 
     UP_TO_DATE("Vaccinations are up-to-date"),
-    NEEDED("Vaccinations are needed"),
+    PENDING("Vaccinations are pending"),
     UNKNOWN("Vaccination status unknown");
 
     @Getter

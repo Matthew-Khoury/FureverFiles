@@ -21,21 +21,28 @@
 
     <!-- Show Animal Table -->
     <div class="mt-4">
-        <table id="animalTable" class="table table-striped table-bordered">
+        <table class="table table-striped">
             <thead>
             <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Species</th>
-                <th>Breed</th>
-                <th>Sex</th>
-                <th>Age</th>
-                <th>Status</th>
-                <th>Vaccination</th>
-                <th>Location</th>
+                <th>ID</th><th>Name</th><th>Species</th><th>Breed</th>
+                <th>Sex</th><th>Age</th><th>Weight</th>
+                <th>Status</th><th>Vaccination</th><th>Location</th>
             </tr>
             </thead>
-            <tbody></tbody>
+            <tbody>
+            <tr th:each="a : ${animals}">
+                <td th:text="${a.id}"></td>
+                <td th:text="${a.name}"></td>
+                <td th:text="${a.species}"></td>
+                <td th:text="${a.breed}"></td>
+                <td th:text="${a.sex}"></td>
+                <td th:text="${a.age}"></td>
+                <td th:text="${a.weight}"></td>
+                <td th:text="${a.animalStatus}"></td>
+                <td th:text="${a.vaccinationStatus}"></td>
+                <td th:text="${a.location}"></td>
+            </tr>
+            </tbody>
         </table>
     </div>
 </div>
@@ -49,53 +56,54 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form method="POST" th:action="@{/api/animal/create}">
+                <form method="POST" th:action="@{/api/animal/create}" th:object="${animal}">
                     <div class="container">
                         <label for="addID" class="form-label">ID:</label>
-                        <input type="number" id="addID" name="id" class="form-control mb-2" required/>
+                        <input type="number" id="addID" th:field="*{id}" class="form-control mb-2"/>
 
                         <label for="addName" class="form-label">Name:</label>
-                        <input type="text" id="addName" name="name" class="form-control" required/>
+                        <input type="text" id="addName" th:field="*{name}" class="form-control" required/>
 
                         <label for="addSpecies" class="form-label">Species:</label>
-                        <select id="addSpecies" name="species" class="form-select" required>
+                        <select id="addSpecies" th:field="*{species}" class="form-select" required>
                             <option value="Dog">Dog</option>
                             <option value="Cat">Cat</option>
                         </select>
 
                         <label for="addBreed" class="form-label">Breed:</label>
-                        <input type="text" id="addBreed" name="breed" class="form-control" required/>
+                        <input type="text" id="addBreed" th:field="*{breed}" class="form-control" required/>
 
                         <label for="addSex" class="form-label">Sex:</label>
-                        <select id="addSex" name="sex" class="form-select" required>
+                        <select id="addSex" th:field="*{sex}" class="form-select" required>
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
                         </select>
 
                         <label for="addAge" class="form-label">Age:</label>
-                        <input type="number" id="addAge" name="age" class="form-control" required/>
+                        <input type="number" id="addAge" th:field="*{age}" class="form-control" required/>
 
                         <label for="addWeight" class="form-label">Weight:</label>
-                        <input type="number" step="0.01" id="addWeight" name="weight" class="form-control" required/>
+                        <input type="number" step="0.01" id="addWeight" th:field="*{weight}" class="form-control" required/>
 
                         <label for="addAnimalStatus" class="form-label">Status:</label>
-                        <select id="addAnimalStatus" name="animalStatus" class="form-select" required>
-                            <option value=0>Available</option>
-                            <option value=1>Adopted</option>
-                            <option value=2>On Hold</option>
+                        <select id="addAnimalStatus" th:field="*{animalStatus}" class="form-select" required>
+                            <option value="AVAILABLE">Available</option>
+                            <option value="NOT_AVAILABLE">Not Available</option>
+                            <option value="ADOPTED">Adopted</option>
+                            <option value="ON_HOLD">On Hold</option>
                         </select>
 
                         <label for="addVaccinationStatus" class="form-label">Vaccination Status:</label>
-                        <select id="addVaccinationStatus" name="vaccinationStatus" class="form-select" required>
-                            <option value=0>Up to date</option>
-                            <option value=1>Pending</option>
+                        <select id="addVaccinationStatus" th:field="*{vaccinationStatus}" class="form-select" required>
+                            <option value="UP_TO_DATE">Up to date</option>
+                            <option value="PENDING">Pending</option>
                         </select>
 
                         <label for="addLocation" class="form-label">Location:</label>
-                        <input type="text" id="addLocation" name="location" class="form-control" required/>
+                        <input type="text" id="addLocation" th:field="*{location}" class="form-control" required/>
 
                         <label for="addMedicalHistory" class="form-label">Medical History (comma-separated):</label>
-                        <textarea id="addMedicalHistory" name="medicalHistory" class="form-control" required></textarea>
+                        <textarea id="addMedicalHistory" th:field="*{medicalHistory}" class="form-control" required></textarea>
 
                         <button type="submit" class="btn btn-primary mt-3">Add Animal</button>
                     </div>
@@ -114,53 +122,54 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form method="POST" th:action="@{/api/animal/update}">
+                <form method="POST" th:action="@{/api/animal/update}" th:object="${animal}">
                     <div class="container">
                         <label for="updateID" class="form-label">ID:</label>
-                        <input type="number" id="updateID" name="id" class="form-control mb-2" required/>
+                        <input type="number" id="updateID" th:field="*{id}" class="form-control mb-2" required/>
 
                         <label for="updateName" class="form-label">Name:</label>
-                        <input type="text" id="updateName" name="name" class="form-control" required/>
+                        <input type="text" id="updateName" th:field="*{name}" class="form-control" required/>
 
                         <label for="updateSpecies" class="form-label">Species:</label>
-                        <select id="updateSpecies" name="species" class="form-select" required>
+                        <select id="updateSpecies" th:field="*{species}" class="form-select" required>
                             <option value="Dog">Dog</option>
                             <option value="Cat">Cat</option>
                         </select>
 
                         <label for="updateBreed" class="form-label">Breed:</label>
-                        <input type="text" id="updateBreed" name="breed" class="form-control" required/>
+                        <input type="text" id="updateBreed" th:field="*{breed}" class="form-control" required/>
 
                         <label for="updateSex" class="form-label">Sex:</label>
-                        <select id="updateSex" name="sex" class="form-select" required>
+                        <select id="updateSex" th:field="*{sex}" class="form-select" required>
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
                         </select>
 
                         <label for="updateAge" class="form-label">Age:</label>
-                        <input type="number" id="updateAge" name="age" class="form-control" required/>
+                        <input type="number" id="updateAge" th:field="*{age}" class="form-control" required/>
 
                         <label for="updateWeight" class="form-label">Weight:</label>
-                        <input type="number" step="0.01" id="updateWeight" name="weight" class="form-control" required/>
+                        <input type="number" step="0.01" id="updateWeight" th:field="*{weight}" class="form-control" required/>
 
                         <label for="updateAnimalStatus" class="form-label">Status:</label>
-                        <select id="updateAnimalStatus" name="animalStatus" class="form-select" required>
-                            <option value=0>Available</option>
-                            <option value=1>Adopted</option>
-                            <option value=2>On Hold</option>
+                        <select id="updateAnimalStatus" th:field="*{animalStatus}" class="form-select" required>
+                            <option value="AVAILABLE">Available</option>
+                            <option value="NOT_AVAILABLE">Not Available</option>
+                            <option value="ADOPTED">Adopted</option>
+                            <option value="ON_HOLD">On Hold</option>
                         </select>
 
                         <label for="updateVaccinationStatus" class="form-label">Vaccination Status:</label>
-                        <select id="updateVaccinationStatus" name="vaccinationStatus" class="form-select" required>
-                            <option value=0>Up to date</option>
-                            <option value=1>Pending</option>
+                        <select id="updateVaccinationStatus" th:field="*{vaccinationStatus}" class="form-select" required>
+                            <option value="UP_TO_DATE">Up to date</option>
+                            <option value="PENDING">Pending</option>
                         </select>
 
                         <label for="updateLocation" class="form-label">Location:</label>
-                        <input type="text" id="updateLocation" name="location" class="form-control" required/>
+                        <input type="text" id="updateLocation" th:field="*{location}" class="form-control" required/>
 
-                        <label for="updateMedicalHistory" class="form-label">Medical History (comma-separated):</label>
-                        <textarea id="updateMedicalHistory" name="medicalHistory" class="form-control" required></textarea>
+                        <label for="updateMedicalHistory" class="form-label">Medical History:</label>
+                        <textarea id="updateMedicalHistory" th:field="*{medicalHistory}" class="form-control" required></textarea>
 
                         <button type="submit" class="btn btn-primary mt-3">Update Animal</button>
                     </div>
@@ -193,42 +202,5 @@
 
 <div th:replace="~{fragments/footer :: footer}"></div>
 
-<!-- Call API and show table -->
-<script>
-    async function loadAnimals() {
-        try {
-            const res = await fetch("http://localhost:8080/api/animal/all");
-            if (!res.ok) throw new Error("Failed to load animals from API");
-
-            const animals = await res.json();
-            const table = document.getElementById("animalTable");
-            const tbody = table.querySelector("tbody");
-            tbody.innerHTML = "";
-
-            animals.forEach(a => {
-                tbody.insertAdjacentHTML("beforeend", `
-                        <tr>
-                            <td>${a.id || ""}</td>
-                            <td>${a.name || ""}</td>
-                            <td>${a.species || ""}</td>
-                            <td>${a.breed || ""}</td>
-                            <td>${a.sex || ""}</td>
-                            <td>${a.age ?? ""}</td>
-                            <td>${a.animalStatus || ""}</td>
-                            <td>${a.vaccinationStatus || ""}</td>
-                            <td>${a.location || ""}</td>
-                        </tr>
-                    `);
-            });
-
-            table.style.display = animals.length ? "table" : "none";
-        } catch (err) {
-            alert("Error: " + err.message);
-        }
-    }
-
-    // Load table automatically on page load
-    window.addEventListener("DOMContentLoaded", loadAnimals);
-</script>
 </body>
 </html>

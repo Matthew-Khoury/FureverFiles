@@ -1,6 +1,8 @@
 package com.fureverfiles.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -32,10 +34,12 @@ public class Animal {
 
     BigDecimal weight;
 
+    @Enumerated(EnumType.STRING)
     AnimalStatus animalStatus;
 
     List<String> medicalHistory;
 
+    @Enumerated(EnumType.STRING)
     VaccinationStatus vaccinationStatus;
 
     String location;
