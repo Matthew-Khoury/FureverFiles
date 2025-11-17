@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @Getter
 @Setter
@@ -37,7 +36,7 @@ public class Animal {
     @Enumerated(EnumType.STRING)
     AnimalStatus animalStatus;
 
-    List<String> medicalHistory;
+    String medicalHistory;
 
     @Enumerated(EnumType.STRING)
     VaccinationStatus vaccinationStatus;

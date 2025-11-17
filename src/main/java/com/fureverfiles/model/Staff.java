@@ -2,7 +2,6 @@ package com.fureverfiles.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -25,8 +24,6 @@ public class Staff {
 
     @Enumerated(EnumType.STRING)
     StaffRole role;
-
-    LocalDateTime lastLogin;
 
     String currentAction;
 
