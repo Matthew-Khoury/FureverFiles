@@ -1,11 +1,11 @@
 package com.fureverfiles.controller;
 
 import com.fureverfiles.model.Adopter;
-import com.fureverfiles.model.ApplicationStatus;
+import com.fureverfiles.model.Task;
 import com.fureverfiles.service.AdopterService;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.sql.SQLException;
@@ -18,61 +18,36 @@ public class AdopterController {
 
     private final AdopterService adopterService;
 
+    @GetMapping
+    public String showAdopterCatalog(Model model) throws SQLException {
+        model.addAttribute("adopters", adopterService.getAllAdopters());
+        model.addAttribute("adopter", new Task());
+        return "adopterCatalog"; // Thymeleaf template
+    }
+
     @PostMapping("/create")
-    public String createAdopter(@RequestParam Long id,
-                                @RequestParam String name,
-                                @RequestParam String address,
-                                @RequestParam String email,
-                                @RequestParam String phone,
-                                @RequestParam String historyNotes,
-                                @RequestParam int status) throws SQLException {
-        Adopter adopter = new Adopter();
-        adopter.setId(id);
-        adopter.setName(name);
-        adopter.setAddress(address);
-        adopter.setEmail(email);
-        adopter.setPhone(phone);
-        adopter.setHistoryNotes(historyNotes);
-        adopter.setStatus(ApplicationStatus.values()[status]);
-
+    public String createAdopter(@ModelAttribute Adopter adopter) throws SQLException {
         adopterService.createAdopter(adopter);
-
-        return "adopterCatalog"; // TODO delete this comment once the adopterCatalog is created
+        return "redirect:/api/adopter";
     }
 
     @PostMapping("/update")
-    public String updateAdopter(@RequestParam Long id,
-                              @RequestParam String name,
-                              @RequestParam String address,
-                              @RequestParam String email,
-                              @RequestParam String phone,
-                              @RequestParam String historyNotes,
-                              @RequestParam int status) throws SQLException {
-        Adopter adopter = new Adopter();
-        adopter.setId(id);
-        adopter.setName(name);
-        adopter.setAddress(address);
-        adopter.setEmail(email);
-        adopter.setPhone(phone);
-        adopter.setHistoryNotes(historyNotes);
-        adopter.setStatus(ApplicationStatus.values()[status]);
-
+    public String updateAdopter(@ModelAttribute Adopter adopter) throws SQLException {
         adopterService.updateAdopter(adopter);
-
-        return "adopterCatalog";
-    }
-
-    @ResponseBody
-    @GetMapping
-    public Adopter getAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
-        return adopterService.getAdopter(adopter);
+        return "redirect:/api/adopter";
     }
 
     @PostMapping("/delete")
     public String deleteAdopter(@RequestParam Long id) throws SQLException {
         adopterService.deleteAdopter(id);
-        return "adopterCatalog";
+        return "redirect:/api/adopter";
     }
+
+    /*@ResponseBody
+    @GetMapping()
+    public Adopter getAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
+        return adopterService.getAdopter(adopter);
+    } TODO: Figure this out */
 
     @ResponseBody
     @GetMapping("/all")

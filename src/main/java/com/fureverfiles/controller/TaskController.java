@@ -4,10 +4,10 @@ import com.fureverfiles.model.*;
 import com.fureverfiles.service.TaskService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.sql.SQLException;
-import java.time.LocalDate;
 import java.util.List;
 
 @Controller
@@ -17,61 +17,36 @@ public class TaskController {
 
     private final TaskService taskService;
 
+    @GetMapping
+    public String showTaskCatalog(Model model) {
+        model.addAttribute("tasks", taskService.getAllTasks());
+        model.addAttribute("task", new Task());
+        return "taskCatalog"; // Thymeleaf template
+    }
+
     @PostMapping("/create")
-    public String createTask(@RequestParam Long id,
-                               @RequestParam String taskName,
-                               @RequestParam String taskDescription,
-                               @RequestParam LocalDate taskDueDate,
-                               @RequestParam int taskStatus,
-                               @RequestParam Long assigneeID) throws SQLException {
-
-        Task task = new Task();
-
-        task.setId(id);
-        task.setTaskName(taskName);
-        task.setTaskDescription(taskDescription);
-        task.setTaskDueDate(taskDueDate);
-        task.setStatus(TaskStatus.values()[taskStatus]);
-        task.setAssigneeID(assigneeID);
-
+    public String createTask(@ModelAttribute Task task) throws SQLException {
         taskService.createTask(task);
-
-        return "taskCatalog";
+        return "redirect:/api/task";
     }
 
     @PostMapping("/update")
-    public String updateTask(@RequestParam Long id,
-                               @RequestParam String taskName,
-                               @RequestParam String taskDescription,
-                               @RequestParam LocalDate taskDueDate,
-                               @RequestParam int taskStatus,
-                               @RequestParam Long assigneeID) throws SQLException {
-
-        Task task = new Task();
-
-        task.setId(id);
-        task.setTaskName(taskName);
-        task.setTaskDescription(taskDescription);
-        task.setTaskDueDate(taskDueDate);
-        task.setStatus(TaskStatus.values()[taskStatus]);
-        task.setAssigneeID(assigneeID);
-
+    public String updateTask(@ModelAttribute Task task) throws SQLException {
         taskService.updateTask(task);
-
-        return "taskCatalog";
-    }
-
-    @ResponseBody
-    @GetMapping
-    public Task getTask(@RequestParam Long id) throws SQLException {
-        return taskService.getTask(id);
+        return "redirect:/api/task";
     }
 
     @PostMapping("/delete")
     public String deleteTask(@RequestParam Long id) throws SQLException {
         taskService.deleteTask(id);
-        return "taskCatalog";
+        return "redirect:/api/task";
     }
+
+    /*@ResponseBody
+    @GetMapping()
+    public Task getTask(@RequestParam Long id) throws SQLException {
+        return taskService.getTask(id);
+    } TODO: Figure this out*/
 
     @ResponseBody
     @GetMapping("/all")

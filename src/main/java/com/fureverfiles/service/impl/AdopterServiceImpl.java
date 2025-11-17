@@ -10,6 +10,9 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
+import static com.fureverfiles.utils.Utils.updateIfNotBlank;
+import static com.fureverfiles.utils.Utils.updateIfNotNull;
+
 @Service
 @RequiredArgsConstructor
 public class AdopterServiceImpl implements AdopterService {
@@ -35,14 +38,15 @@ public class AdopterServiceImpl implements AdopterService {
                 .findById(adopter.getId())
                 .orElseThrow(() -> new SQLException("Adopter not found by  id: " + adopter.getId()));
 
-        // Update fields
-        existing.setId(adopter.getId());
-        existing.setName(adopter.getName());
-        existing.setAddress(adopter.getAddress());
-        existing.setEmail(adopter.getEmail());
-        existing.setPhone(adopter.getPhone());
-        existing.setHistoryNotes(adopter.getHistoryNotes());
-        existing.setStatus(adopter.getStatus());
+        // Strings: update only if not blank
+        updateIfNotBlank(existing::setName, adopter.getName());
+        updateIfNotBlank(existing::setAddress, adopter.getAddress());
+        updateIfNotBlank(existing::setEmail, adopter.getEmail());
+        updateIfNotBlank(existing::setPhone, adopter.getPhone());
+        updateIfNotBlank(existing::setHistoryNotes, adopter.getHistoryNotes());
+
+        // Enums: update only if not null
+        updateIfNotNull(existing::setStatus, adopter.getStatus());
 
         adopterRepository.save(existing);
     }

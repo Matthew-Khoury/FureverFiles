@@ -10,6 +10,9 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
+import static com.fureverfiles.utils.Utils.updateIfNotBlank;
+import static com.fureverfiles.utils.Utils.updateIfNotNull;
+
 @Service
 @RequiredArgsConstructor
 public class AnimalServiceImpl implements AnimalService {
@@ -34,17 +37,25 @@ public class AnimalServiceImpl implements AnimalService {
                 .findById(animal.getId())
                 .orElseThrow(() -> new SQLException("Animal not found by id: " + animal.getId()));
 
-        // Update fields
-        existing.setName(animal.getName());
-        existing.setSpecies(animal.getSpecies());
-        existing.setBreed(animal.getBreed());
-        existing.setSex(animal.getSex());
-        existing.setAge(animal.getAge());
-        existing.setWeight(animal.getWeight());
-        existing.setAnimalStatus(animal.getAnimalStatus());
-        existing.setMedicalHistory(animal.getMedicalHistory());
-        existing.setVaccinationStatus(animal.getVaccinationStatus());
-        existing.setLocation(animal.getLocation());
+        // Strings: update only if not blank
+        updateIfNotBlank(existing::setName, animal.getName());
+        updateIfNotBlank(existing::setSpecies, animal.getSpecies());
+        updateIfNotBlank(existing::setBreed, animal.getBreed());
+        updateIfNotBlank(existing::setSex, animal.getSex());
+        updateIfNotBlank(existing::setMedicalHistory, animal.getMedicalHistory()); //TODO need to figure out what to do about this (possibly add/append)
+        updateIfNotBlank(existing::setLocation, animal.getLocation());
+
+        // Numeric types: update only if valid (age > 0)
+        if (animal.getAge() > 0) {
+            existing.setAge(animal.getAge());
+        }
+
+        // BigDecimal: update only if not null
+        updateIfNotNull(existing::setWeight, animal.getWeight());
+
+        // Enums: update only if not null
+        updateIfNotNull(existing::setAnimalStatus, animal.getAnimalStatus());
+        updateIfNotNull(existing::setVaccinationStatus, animal.getVaccinationStatus());
 
         animalRepository.save(existing);
     }

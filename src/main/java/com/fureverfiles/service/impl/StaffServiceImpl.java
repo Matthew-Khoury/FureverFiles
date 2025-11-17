@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 import java.util.Optional;
 import java.sql.SQLException;
 import java.util.List;
+import static com.fureverfiles.utils.Utils.updateIfNotBlank;
+import static com.fureverfiles.utils.Utils.updateIfNotNull;
 
 @Service
 @RequiredArgsConstructor
@@ -43,11 +45,17 @@ public class StaffServiceImpl implements StaffService {
                 .orElseThrow(() -> new SQLException("Staff not found by userID: " + staff.getUserID()));
 
         // Update fields
-        existing.setName(staff.getName());
-        existing.setPhone(staff.getPhone());
-        existing.setRole(staff.getRole());
-        existing.setCurrentAction(staff.getCurrentAction());
-        existing.setErrorMessage(staff.getErrorMessage());
+        updateIfNotBlank(existing::setUserName, staff.getUserName());
+        updateIfNotBlank(existing::setName, staff.getName());
+        updateIfNotBlank(existing::setEmail, staff.getEmail());
+        updateIfNotBlank(existing::setPhone, staff.getPhone());
+        updateIfNotBlank(existing::setCurrentAction, staff.getCurrentAction());
+        updateIfNotBlank(existing::setErrorMessage, staff.getErrorMessage());
+
+        // Enums: update only if not null
+        updateIfNotNull(existing::setRole, staff.getRole());
+
+        // Booleans: always update
         existing.setNotificationOptIn(staff.isNotificationOptIn());
 
         staffRepository.save(existing);

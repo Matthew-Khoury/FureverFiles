@@ -10,6 +10,9 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
+import static com.fureverfiles.utils.Utils.updateIfNotBlank;
+import static com.fureverfiles.utils.Utils.updateIfNotNull;
+
 @Service
 @RequiredArgsConstructor
 public class TaskServiceImpl implements TaskService {
@@ -39,12 +42,18 @@ public class TaskServiceImpl implements TaskService {
                 .orElseThrow(() -> new SQLException("Task not found: "
                         + task.getId() + ": " + task.getTaskDescription()));
 
-        // Update fields
-        existing.setTaskName(task.getTaskName());
-        existing.setTaskDescription(task.getTaskDescription());
-        existing.setTaskDueDate(task.getTaskDueDate());
-        existing.setStatus(task.getStatus());
-        existing.setAssigneeID(task.getAssigneeID());
+        // Strings: update only if not blank
+        updateIfNotBlank(existing::setTaskName, task.getTaskName());
+        updateIfNotBlank(existing::setTaskDescription, task.getTaskDescription());
+
+        // LocalDate: update only if not null
+        updateIfNotNull(existing::setTaskDueDate, task.getTaskDueDate());
+
+        // Enum: update only if not null
+        updateIfNotNull(existing::setStatus, task.getStatus());
+
+        // Long: update only if not null
+        updateIfNotNull(existing::setAssigneeID, task.getAssigneeID());
 
         taskRepository.save(existing);
     }

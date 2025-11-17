@@ -1,10 +1,10 @@
 package com.fureverfiles.controller;
 
 import com.fureverfiles.model.Staff;
-import com.fureverfiles.model.StaffRole;
 import com.fureverfiles.service.StaffService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import jakarta.servlet.http.HttpSession;
 
@@ -20,69 +20,36 @@ public class StaffController {
 
     private final StaffService staffService;
 
+    @GetMapping
+    public String showStaffCatalog(Model model) {
+        model.addAttribute("staff", staffService.getAllStaff());
+        model.addAttribute("staff", new Staff());
+        return "staffCatalog"; // Thymeleaf template
+    }
+
     @PostMapping("/create")
-    public String createStaff(@RequestParam Long userID,
-                             @RequestParam String userName,
-                             @RequestParam String name,
-                             @RequestParam String email,
-                             @RequestParam int role,
-                             @RequestParam String currentAction,
-                             @RequestParam String errorMessage,
-                             @RequestParam Boolean notificationOptIn) throws SQLException {
-
-        Staff staff = new Staff();
-
-        staff.setUserID(userID);
-        staff.setUserName(userName);
-        staff.setName(name);
-        staff.setEmail(email);
-        staff.setRole(StaffRole.values()[role]);
-        staff.setCurrentAction(currentAction);
-        staff.setErrorMessage(errorMessage);
-        staff.setNotificationOptIn(notificationOptIn);
-
+    public String createStaff(@ModelAttribute Staff staff) throws SQLException {
         staffService.createStaff(staff);
-
-        return "staffCatalog";
+        return "redirect:/api/staff";
     }
 
     @PostMapping("/update")
-    public String updateStaff(@RequestParam Long userID,
-                              @RequestParam String userName,
-                              @RequestParam String name,
-                              @RequestParam String email,
-                              @RequestParam int role,
-                              @RequestParam String currentAction,
-                              @RequestParam String errorMessage,
-                              @RequestParam Boolean notificationOptIn) throws SQLException {
-
-        Staff staff = new Staff();
-
-        staff.setUserID(userID);
-        staff.setUserName(userName);
-        staff.setName(name);
-        staff.setEmail(email);
-        staff.setRole(StaffRole.values()[role]);
-        staff.setCurrentAction(currentAction);
-        staff.setErrorMessage(errorMessage);
-        staff.setNotificationOptIn(notificationOptIn);
-
+    public String updateStaff(@ModelAttribute Staff staff) throws SQLException {
         staffService.updateStaff(staff);
-
-        return "staffCatalog";
-    }
-
-    @ResponseBody
-    @GetMapping
-    public Staff getStaff(@RequestParam Long userID) throws SQLException {
-        return staffService.getStaff(userID);
+        return "redirect:/api/staff";
     }
 
     @PostMapping("/delete")
-    public String deleteStaff(@RequestParam Long userID) throws SQLException {
-        staffService.deleteStaff(userID);
-        return "staffCatalog";
+    public String deleteStaff(@RequestParam Long id) throws SQLException {
+        staffService.deleteStaff(id);
+        return "redirect:/api/staff";
     }
+
+    /*@ResponseBody
+    @GetMapping
+    public Staff getStaff(@RequestParam Long userID) throws SQLException {
+        return staffService.getStaff(userID);
+    } TODO: Figure this out*/
 
     @ResponseBody
     @GetMapping("/all")
