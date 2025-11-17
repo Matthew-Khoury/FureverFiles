@@ -8,7 +8,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import jakarta.servlet.http.HttpSession;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
 import java.sql.SQLException;
 import java.util.List;
@@ -27,7 +26,6 @@ public class StaffController {
                              @RequestParam String name,
                              @RequestParam String email,
                              @RequestParam int role,
-                             @RequestParam LocalDateTime lastLogin,
                              @RequestParam String currentAction,
                              @RequestParam String errorMessage,
                              @RequestParam Boolean notificationOptIn) throws SQLException {
@@ -39,7 +37,6 @@ public class StaffController {
         staff.setName(name);
         staff.setEmail(email);
         staff.setRole(StaffRole.values()[role]);
-        staff.setLastLogin(lastLogin);
         staff.setCurrentAction(currentAction);
         staff.setErrorMessage(errorMessage);
         staff.setNotificationOptIn(notificationOptIn);
@@ -55,7 +52,6 @@ public class StaffController {
                               @RequestParam String name,
                               @RequestParam String email,
                               @RequestParam int role,
-                              @RequestParam LocalDateTime lastLogin,
                               @RequestParam String currentAction,
                               @RequestParam String errorMessage,
                               @RequestParam Boolean notificationOptIn) throws SQLException {
@@ -67,7 +63,6 @@ public class StaffController {
         staff.setName(name);
         staff.setEmail(email);
         staff.setRole(StaffRole.values()[role]);
-        staff.setLastLogin(lastLogin);
         staff.setCurrentAction(currentAction);
         staff.setErrorMessage(errorMessage);
         staff.setNotificationOptIn(notificationOptIn);
