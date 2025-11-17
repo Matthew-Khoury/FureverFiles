@@ -71,19 +71,19 @@
                         </select>
 
                         <label for="addBreed" class="form-label">Breed:</label>
-                        <input type="text" id="addBreed" th:field="*{breed}" class="form-control" required/>
+                        <input type="text" id="addBreed" th:field="*{breed}" class="form-control"/>
 
                         <label for="addSex" class="form-label">Sex:</label>
-                        <select id="addSex" th:field="*{sex}" class="form-select" required>
+                        <select id="addSex" th:field="*{sex}" class="form-select" >
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
                         </select>
 
                         <label for="addAge" class="form-label">Age:</label>
-                        <input type="number" id="addAge" th:field="*{age}" class="form-control" required/>
+                        <input type="number" id="addAge" th:field="*{age}" class="form-control" />
 
                         <label for="addWeight" class="form-label">Weight:</label>
-                        <input type="number" step="0.01" id="addWeight" th:field="*{weight}" class="form-control" required/>
+                        <input type="number" step="0.01" id="addWeight" th:field="*{weight}" class="form-control"/>
 
                         <label for="addAnimalStatus" class="form-label">Status:</label>
                         <select id="addAnimalStatus" th:field="*{animalStatus}" class="form-select" required>
@@ -103,7 +103,7 @@
                         <input type="text" id="addLocation" th:field="*{location}" class="form-control" required/>
 
                         <label for="addMedicalHistory" class="form-label">Medical History (comma-separated):</label>
-                        <textarea id="addMedicalHistory" th:field="*{medicalHistory}" class="form-control" required></textarea>
+                        <textarea id="addMedicalHistory" th:field="*{medicalHistory}" class="form-control" ></textarea>
 
                         <button type="submit" class="btn btn-primary mt-3">Add Animal</button>
                     </div>
@@ -128,31 +128,31 @@
                         <input type="number" id="updateID" th:field="*{id}" class="form-control mb-2" required/>
 
                         <label for="updateName" class="form-label">Name:</label>
-                        <input type="text" id="updateName" th:field="*{name}" class="form-control" required/>
+                        <input type="text" id="updateName" th:field="*{name}" class="form-control"/>
 
                         <label for="updateSpecies" class="form-label">Species:</label>
-                        <select id="updateSpecies" th:field="*{species}" class="form-select" required>
+                        <select id="updateSpecies" th:field="*{species}" class="form-select" >
                             <option value="Dog">Dog</option>
                             <option value="Cat">Cat</option>
                         </select>
 
                         <label for="updateBreed" class="form-label">Breed:</label>
-                        <input type="text" id="updateBreed" th:field="*{breed}" class="form-control" required/>
+                        <input type="text" id="updateBreed" th:field="*{breed}" class="form-control" />
 
                         <label for="updateSex" class="form-label">Sex:</label>
-                        <select id="updateSex" th:field="*{sex}" class="form-select" required>
+                        <select id="updateSex" th:field="*{sex}" class="form-select" >
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
                         </select>
 
                         <label for="updateAge" class="form-label">Age:</label>
-                        <input type="number" id="updateAge" th:field="*{age}" class="form-control" required/>
+                        <input type="number" id="updateAge" th:field="*{age}" class="form-control" />
 
                         <label for="updateWeight" class="form-label">Weight:</label>
-                        <input type="number" step="0.01" id="updateWeight" th:field="*{weight}" class="form-control" required/>
+                        <input type="number" step="0.01" id="updateWeight" th:field="*{weight}" class="form-control" />
 
                         <label for="updateAnimalStatus" class="form-label">Status:</label>
-                        <select id="updateAnimalStatus" th:field="*{animalStatus}" class="form-select" required>
+                        <select id="updateAnimalStatus" th:field="*{animalStatus}" class="form-select" >
                             <option value="AVAILABLE">Available</option>
                             <option value="NOT_AVAILABLE">Not Available</option>
                             <option value="ADOPTED">Adopted</option>
@@ -160,16 +160,16 @@
                         </select>
 
                         <label for="updateVaccinationStatus" class="form-label">Vaccination Status:</label>
-                        <select id="updateVaccinationStatus" th:field="*{vaccinationStatus}" class="form-select" required>
+                        <select id="updateVaccinationStatus" th:field="*{vaccinationStatus}" class="form-select" >
                             <option value="UP_TO_DATE">Up to date</option>
                             <option value="PENDING">Pending</option>
                         </select>
 
                         <label for="updateLocation" class="form-label">Location:</label>
-                        <input type="text" id="updateLocation" th:field="*{location}" class="form-control" required/>
+                        <input type="text" id="updateLocation" th:field="*{location}" class="form-control" />
 
                         <label for="updateMedicalHistory" class="form-label">Medical History:</label>
-                        <textarea id="updateMedicalHistory" th:field="*{medicalHistory}" class="form-control" required></textarea>
+                        <textarea id="updateMedicalHistory" th:field="*{medicalHistory}" class="form-control" ></textarea>
 
                         <button type="submit" class="btn btn-primary mt-3">Update Animal</button>
                     </div>
