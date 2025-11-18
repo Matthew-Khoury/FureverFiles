@@ -19,10 +19,10 @@ public class AdopterController {
     private final AdopterService adopterService;
 
     @GetMapping
-    public String showAdopterCatalog(Model model) throws SQLException {
+    public String showAdopterManagement(Model model) throws SQLException {
         model.addAttribute("adopters", adopterService.getAllAdopters());
         model.addAttribute("adopter", new Task());
-        return "adopterCatalog"; // Thymeleaf template
+        return "adopterManagement"; // Thymeleaf template
     }
 
     @PostMapping("/create")

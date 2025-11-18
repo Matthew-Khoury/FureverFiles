@@ -16,9 +16,11 @@
                 <div class="navbar-nav">
                     <a class="nav-link" href="/">Home</a>
                     <a class="nav-link" href="/api/animal">Animal Catalog</a>
-                    <a class="nav-link" href="/taskList">Task List</a>
-                    <a th:if="${currentUserRole == 'MANAGER'}" class="nav-link" href="/staffManagement">Staff Manager</a>
-                    <a th:if="${currentUserRole == 'MANAGER' || currentUserRole == 'EMPLOYEE'}" class="nav-link" href="/adopterManagement">Adopter Manager</a>
+                    <a class="nav-link" href="/api/task">Task List</a>
+                    <a th:if="${currentUserRole == 'MANAGER' || currentUserRole == 'EMPLOYEE'}" class="nav-link" href="/api/adopter">Adopter Manager</a>
+                    <a th:if="${currentUserRole == 'MANAGER' || currentUserRole == 'EMPLOYEE'}" class="nav-link" href="/api/adoption">Adoption Manager</a>
+                    <a th:if="${currentUserRole == 'MANAGER'}" class="nav-link" href="/api/staff">Staff Manager</a>
+
                 </div>
             </div>
         </div>

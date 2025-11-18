@@ -21,10 +21,10 @@ public class StaffController {
     private final StaffService staffService;
 
     @GetMapping
-    public String showStaffCatalog(Model model) {
+    public String showStaffManagement(Model model) {
         model.addAttribute("staff", staffService.getAllStaff());
         model.addAttribute("staff", new Staff());
-        return "staffCatalog"; // Thymeleaf template
+        return "staffManagement"; // Thymeleaf template
     }
 
     @PostMapping("/create")

@@ -18,10 +18,10 @@ public class TaskController {
     private final TaskService taskService;
 
     @GetMapping
-    public String showTaskCatalog(Model model) {
+    public String showTaskList(Model model) {
         model.addAttribute("tasks", taskService.getAllTasks());
         model.addAttribute("task", new Task());
-        return "taskCatalog"; // Thymeleaf template
+        return "taskList"; // Thymeleaf template
     }
 
     @PostMapping("/create")
