@@ -50,7 +50,7 @@ public class AdoptionController {
 
     @ResponseBody
     @GetMapping("/all")
-    public List<Adoption> getAllAdoptions() {
+    public List<Adoption> getAllAdoptions() throws SQLException {
         return adoptionService.getAllAdoptions();
     }
 }

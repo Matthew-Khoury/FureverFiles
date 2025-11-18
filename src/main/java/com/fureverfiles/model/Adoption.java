@@ -7,6 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Entity
 @Getter
 @Setter
@@ -17,6 +19,14 @@ public class Adoption {
     @Id
     Long id;
 
+    Long adopterID;
+
+    Long animalID;
+
     ApplicationStatus status;
+
+    AnimalStatus animalStatus;
+
+    LocalDate adoptionDate;
 
 }

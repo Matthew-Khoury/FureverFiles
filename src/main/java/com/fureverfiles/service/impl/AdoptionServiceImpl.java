@@ -23,7 +23,7 @@ public class AdoptionServiceImpl implements AdoptionService {
 
         if (existing.isPresent()) {
             throw new SQLException("Adoption already exists: "
-                    + adoption.getName() + " (" + adoption.getSpecies() + ")");
+                    + adoption.getId() + ": Adopter " + adoption.getAdopterID() + ", Animal " +  adoption.getAnimalID());
         }
 
         adoptionRepository.save(adoption);
@@ -72,7 +72,7 @@ public class AdoptionServiceImpl implements AdoptionService {
     }
 
     @Override
-    public List<Adoption> getAllAdoption() {
+    public List<Adoption> getAllAdoptions() {
         return adoptionRepository.findAll();
     }
 }
