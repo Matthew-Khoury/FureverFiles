@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Adoption Management</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="p-3">
+    <h3>Adoption Management</h3>
+
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAdoptionModal">
+        Add Adoption
+    </button>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#updateAdoptionModal">
+        Update Adoption
+    </button>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#deleteAdoptionModal">
+        Delete Adoption
+    </button>
+
+    <!-- Show Adoption Table -->
+    <div class="mt-4">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Nothing yet</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="a : ${adoptions}">
+                <td th:text="${a.id}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add Adoption Modal -->
+<div class="modal" id="addAdoptionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Adoption</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" th:action="@{/api/adoption/create}" th:object="${adoption}">
+                    <div class="container">
+                        <label for="addID" class="form-label">ID:</label>
+                        <input type="number" id="addID" th:field="*{id}" class="form-control mb-2"/>
+
+                        <button type="submit" class="btn btn-primary mt-3">Add Adoption</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Update Adoption Modal -->
+<div class="modal" id="updateAdoptionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Adoption</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" th:action="@{/api/adoption/update}" th:object="${adoption}">
+                    <div class="container">
+                        <label for="updateID" class="form-label">ID:</label>
+                        <input type="number" id="updateID" th:field="*{id}" class="form-control mb-2" required/>
+
+                        <button type="submit" class="btn btn-primary mt-3">Update Adoption</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Adoption Modal -->
+<div class="modal" id="deleteAdoptionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Delete Adoption</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" th:action="@{/api/adoption/delete}">
+                    <div class="container">
+                        <label for="deleteID" class="form-label">ID:</label>
+                        <input type="number" id="deleteID" name="id" class="form-control mb-2" required/>
+                        <button type="submit" class="btn btn-primary mt-3">Delete Adoption</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
