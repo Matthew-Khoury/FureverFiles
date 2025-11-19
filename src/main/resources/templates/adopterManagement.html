@@ -33,10 +33,21 @@
                 <th>Status</th>
             </tr>
             </thead>
-            <tbody></tbody>
+
+            <tbody>
+            <tr th:each="a : ${adopters}">
+                <td th:text="${a.id}"></td>
+                <td th:text="${a.name}"></td>
+                <td th:text="${a.address}"></td>
+                <td th:text="${a.email}"></td>
+                <td th:text="${a.phone}"></td>
+                <td th:text="${a.historyNotes}"></td>
+                <td th:text="${a.status}"></td>
+            </tr>
+            </tbody>
         </table>
     </div>
-</div>
+
 
 
 <!-- add adopter pop up-->
@@ -155,40 +166,6 @@
 
 <div th:replace="~{fragments/footer :: footer}"></div>
 
-<!-- Call API and show table -->
-<script>
-    async function loadAdopters() {
-        try {
-            const res = await fetch("http://localhost:8080/api/adopter/all");
-            if (!res.ok) throw new Error("Failed to load adopters from API");
-
-            const adopters = await res.json();
-            const table = document.getElementById("adopterTable");
-            const tbody = table.querySelector("tbody");
-            tbody.innerHTML = "";
-
-            adopters.forEach(a => {
-                tbody.insertAdjacentHTML("beforeend", `
-                        <tr>
-                            <td>${a.id || ""}</td>
-                            <td>${a.name || ""}</td>
-                            <td>${a.address || ""}</td>
-                            <td>${a.email || ""}</td>
-                            <td>${a.phone || ""}</td>
-                            <td>${a.historyNotes || ""}</td>
-                            <td>${a.status || ""}</td>
-                        </tr>
-                    `);
-            });
-
-            table.style.display = adopters.length ? "table" : "none";
-        } catch (err) {
-            alert("Error: " + err.message);
-        }
-    }
-
-    // Load table automatically on page load
-    window.addEventListener("DOMContentLoaded", loadAdopters);
-</script>
+</div>
 </body>
 </html>
