@@ -61,13 +61,6 @@ public class AnimalServiceImpl implements AnimalService {
     }
 
     @Override
-    public Animal getAnimal(Long id) throws SQLException {
-        return animalRepository
-                .findById(id)
-                .orElseThrow(() -> new SQLException("Animal not found by id: " + id));
-    }
-
-    @Override
     public void deleteAnimal(Long id) throws SQLException {
         Animal existingAnimal = animalRepository
                 .findById(id)

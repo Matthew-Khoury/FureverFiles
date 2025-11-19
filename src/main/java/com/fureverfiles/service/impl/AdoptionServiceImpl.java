@@ -29,7 +29,6 @@ public class AdoptionServiceImpl implements AdoptionService {
         adoptionRepository.save(adoption);
     }
 
-
     @Override
     public void updateAdoption(Adoption adoption) throws SQLException {
         Adoption existing = adoptionRepository
@@ -53,13 +52,6 @@ public class AdoptionServiceImpl implements AdoptionService {
 
 
         adoptionRepository.save(existing);
-    }
-
-    @Override
-    public Adoption getAdoption(Long id) throws SQLException {
-        return adoptionRepository
-                .findById(id)
-                .orElseThrow(() -> new SQLException("Adoption not found by id: " + id));
     }
 
     @Override

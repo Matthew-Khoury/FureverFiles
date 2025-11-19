@@ -59,13 +59,6 @@ public class TaskServiceImpl implements TaskService {
     }
 
     @Override
-    public Task getTask(Long id) throws SQLException {
-        return taskRepository
-                .findById(id)
-                .orElseThrow(() -> new SQLException("Task not found by id: " + id));
-    }
-
-    @Override
     public void deleteTask(Long id) throws SQLException {
         Task existingTask = taskRepository
                 .findById(id)

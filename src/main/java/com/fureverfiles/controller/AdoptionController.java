@@ -42,12 +42,6 @@ public class AdoptionController {
         return "redirect:/api/adoption";
     }
 
-    /*@ResponseBody
-    @GetMapping()
-    public Adoption getAdoption(@RequestParam Long id) throws SQLException {
-        return adoptionService.getAdoption(id);
-    } TODO: Figure this out*/
-
     @ResponseBody
     @GetMapping("/all")
     public List<Adoption> getAllAdoptions() throws SQLException {

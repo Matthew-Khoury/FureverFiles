@@ -13,7 +13,5 @@ public interface TaskService {
 
     void updateTask(Task task) throws SQLException;
 
-    Task getTask(Long id) throws SQLException;
-
     void deleteTask(Long id) throws SQLException;
 }

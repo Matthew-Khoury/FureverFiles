@@ -14,8 +14,6 @@ public interface StaffService {
 
     void updateStaff(Staff staff) throws SQLException;
 
-    Staff getStaff(Long id) throws SQLException;
-
     void deleteStaff(Long id) throws SQLException;
 
     Optional<Staff> login(String userName, String password);

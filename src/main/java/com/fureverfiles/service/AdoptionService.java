@@ -11,9 +11,6 @@ public interface AdoptionService {
 
     void updateAdoption(Adoption adoption) throws SQLException;
 
-
-    Adoption getAdoption(Long id) throws SQLException;
-
     void deleteAdoption(Long adoption) throws SQLException;
 
     List<Adoption> getAllAdoptions() throws SQLException;

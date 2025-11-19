@@ -62,13 +62,6 @@ public class StaffServiceImpl implements StaffService {
     }
 
     @Override
-    public Staff getStaff(Long userID) throws SQLException {
-        return staffRepository
-                .findById(userID)
-                .orElseThrow(() -> new SQLException("Staff not found by userID: " + userID));
-    }
-
-    @Override
     public void deleteStaff(Long userID) throws SQLException {
         Staff existingStaff = staffRepository
                 .findById(userID)
