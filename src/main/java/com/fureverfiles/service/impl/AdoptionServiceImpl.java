@@ -1,12 +1,15 @@
 package com.fureverfiles.service.impl;
 
-import com.fureverfiles.model.Adoption;
+import com.fureverfiles.model.*;
+import com.fureverfiles.repository.AdopterRepository;
 import com.fureverfiles.repository.AdoptionRepository;
+import com.fureverfiles.repository.AnimalRepository;
 import com.fureverfiles.service.AdoptionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,6 +18,8 @@ import java.util.Optional;
 public class AdoptionServiceImpl implements AdoptionService {
 
     private final AdoptionRepository adoptionRepository;
+    private final AnimalRepository animalRepository;
+    private final AdopterRepository adopterRepository;
 
     // To do
     public void createAdoption(Adoption adoption) throws SQLException {
@@ -31,27 +36,30 @@ public class AdoptionServiceImpl implements AdoptionService {
 
     @Override
     public void updateAdoption(Adoption adoption) throws SQLException {
-        Adoption existing = adoptionRepository
+        Adoption existingAdoption = adoptionRepository
                 .findById(adoption.getId())
                 .orElseThrow(() -> new SQLException("Adoption not found by id: " + adoption.getId()));
+        Animal existingAnimal = animalRepository
+                .findById(adoption.getAdopterID())
+                        .orElseThrow(() -> new SQLException("Animal not found by id: " + adoption.getAdopterID()));
+        Adopter existingAdopter = adopterRepository
+                .findById(adoption.getAnimalID())
+                        .orElseThrow(() ->  new SQLException("Adopter not found by id: " + adoption.getAnimalID()));
 
-        // Strings: update only if not blank
-        // updateIfNotBlank(existing::setName, adoption.getName());
+        existingAdopter.setStatus(adoption.getStatus());
+        existingAnimal.setAnimalStatus(adoption.getAnimalStatus());
+        adoption.setAnimalStatus(existingAnimal.getAnimalStatus());
 
+        if (adoption.getStatus() == ApplicationStatus.APPROVED
+                && adoption.getAnimalStatus() == AnimalStatus.ADOPTED
+                && existingAdoption.getStatus() != ApplicationStatus.APPROVED
+                && existingAdoption.getAnimalStatus() != AnimalStatus.ADOPTED) {
+            adoption.setAdoptionDate(LocalDate.now());
+        }
 
-        // Numeric types: update only if valid (age > 0)
-//        if (adoption.getAge() > 0) {
-//            existing.setAge(adoption.getAge());
-//        }
-
-        // BigDecimal: update only if not null
-        // updateIfNotNull(existing::setWeight, adoption.getWeight());
-
-        // Enums: update only if not null
-        // updateIfNotNull(existing::setApplicationStatus, adoption.getApplicationStatus());
-
-
-        adoptionRepository.save(existing);
+        adoptionRepository.save(adoption);
+        adopterRepository.save(existingAdopter);
+        animalRepository.save(existingAnimal);
     }
 
     @Override
