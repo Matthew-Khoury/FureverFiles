@@ -1,7 +1,6 @@
 package com.fureverfiles.controller;
 
 import com.fureverfiles.model.Adopter;
-import com.fureverfiles.model.Task;
 import com.fureverfiles.service.AdopterService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -21,7 +20,7 @@ public class AdopterController {
     @GetMapping
     public String showAdopterManagement(Model model) throws SQLException {
         model.addAttribute("adopters", adopterService.getAllAdopters());
-        model.addAttribute("adopter", new Task());
+        model.addAttribute("adopter", new Adopter());
         return "adopterManagement"; // Thymeleaf template
     }
 
@@ -42,12 +41,6 @@ public class AdopterController {
         adopterService.deleteAdopter(id);
         return "redirect:/api/adopter";
     }
-
-    /*@ResponseBody
-    @GetMapping()
-    public Adopter getAdopter(@RequestBody @Valid Adopter adopter) throws SQLException {
-        return adopterService.getAdopter(adopter);
-    } TODO: Figure this out */
 
     @ResponseBody
     @GetMapping("/all")

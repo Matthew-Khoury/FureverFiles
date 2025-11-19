@@ -56,7 +56,7 @@ public class StaffServiceImpl implements StaffService {
         updateIfNotNull(existing::setRole, staff.getRole());
 
         // Booleans: always update
-        existing.setNotificationOptIn(staff.isNotificationOptIn());
+        updateIfNotNull(existing::setNotificationOptIn, staff.getNotificationOptIn());
 
         staffRepository.save(existing);
     }

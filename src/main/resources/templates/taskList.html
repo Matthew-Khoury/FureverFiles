@@ -55,29 +55,29 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form method="POST" th:action="@{/api/task/create}">
+                <form method="POST" th:action="@{/api/task/create}" th:object="${task}">
                     <div class="container">
                         <label for="addID" class="form-label">ID:</label>
-                        <input type="number" id="addID" name="id" class="form-control mb-2" required/>
+                        <input type="number" id="addID" th:field="*{id}" class="form-control mb-2" required/>
 
                         <label for="addTaskName" class="form-label">Task Name:</label>
-                        <input type="text" id="addTaskName" name="taskName" class="form-control" required/>
+                        <input type="text" id="addTaskName" th:field="*{taskName}" class="form-control" required/>
 
                         <label for="addTaskDescription" class="form-label">Task Description:</label>
-                        <textarea id="addTaskDescription" name="taskDescription" class="form-control" required></textarea>
+                        <textarea id="addTaskDescription" th:field="*{taskDescription}" class="form-control"></textarea>
 
                         <label for="addTaskDueDate" class="form-label">Due Date:</label>
-                        <input type="date" id="addTaskDueDate" name="taskDueDate" class="form-control" required/>
+                        <input type="date" id="addTaskDueDate" th:field="*{taskDueDate}" class="form-control"/>
 
                         <label for="addTaskStatus" class="form-label">Task Status:</label>
-                        <select id="addTaskStatus" name="status" class="form-select" required>
+                        <select id="addTaskStatus" th:field="*{status}" class="form-select" required>
+                            <option value="AVAILABLE">Available</option>
                             <option value="COMPLETED">Completed</option>
                             <option value="IN_PROGRESS">In Progress</option>
-                            <option value="AVAILABLE">Available</option>
                         </select>
 
                         <label for="addAssigneeID" class="form-label">Assignee ID:</label>
-                        <input type="number" id="addAssigneeID" name="assigneeID" class="form-control mb-2" required/>
+                        <input type="number" id="addAssigneeID" th:field="*{assigneeID}" class="form-control mb-2" />
 
                         <button type="submit" class="btn btn-primary mt-3">Add Task</button>
                     </div>
@@ -96,29 +96,30 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form method="POST" th:action="@{/api/task/update}">
+                <form method="POST" th:action="@{/api/task/update}" th:object="${task}">
                     <div class="container">
                         <label for="updateID" class="form-label">ID:</label>
-                        <input type="number" id="updateID" name="id" class="form-control mb-2" required/>
+                        <input type="number" id="updateID" th:field="*{id}" class="form-control mb-2" required/>
 
                         <label for="updateTaskName" class="form-label">Task Name:</label>
-                        <input type="text" id="updateTaskName" name="taskName" class="form-control" required/>
+                        <input type="text" id="updateTaskName" th:field="*{taskName}" class="form-control"/>
 
                         <label for="updateTaskDescription" class="form-label">Task Description:</label>
-                        <textarea id="updateTaskDescription" name="taskDescription" class="form-control" required></textarea>
+                        <textarea id="updateTaskDescription" th:field="*{taskDescription}" class="form-control"></textarea>
 
                         <label for="updateTaskDueDate" class="form-label">Due Date:</label>
-                        <input type="date" id="updateTaskDueDate" name="taskDueDate" class="form-control" required/>
+                        <input type="date" id="updateTaskDueDate" th:field="*{taskDueDate}" class="form-control"/>
 
                         <label for="updateTaskStatus" class="form-label">Task Status:</label>
-                        <select id="updateTaskStatus" name="status" class="form-select" required>
+                        <select id="updateTaskStatus" th:field="*{status}" class="form-select" >
+                            <option value=""></option>
                             <option value="COMPLETED">Completed</option>
                             <option value="IN_PROGRESS">In Progress</option>
                             <option value="AVAILABLE">Available</option>
                         </select>
 
                         <label for="updateAssigneeID" class="form-label">Assignee ID:</label>
-                        <input type="number" id="updateAssigneeID" name="assigneeID" class="form-control mb-2" required/>
+                        <input type="number" id="updateAssigneeID" th:field="*{assigneeID}" class="form-control mb-2"/>
 
                         <button type="submit" class="btn btn-primary mt-3">Update Task</button>
                     </div>
@@ -137,10 +138,10 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form method="POST" th:action="@{/api/task/delete}">
+                <form method="POST" th:action="@{/api/task/delete}" th:object="${task}">
                     <div class="container">
                         <label for="deleteID" class="form-label">ID:</label>
-                        <input type="number" id="deleteID" name="id" class="form-control mb-2" required/>
+                        <input type="number" id="deleteID" th:field="*{id}" class="form-control mb-2" required/>
                         <button type="submit" class="btn btn-primary mt-3">Delete Task</button>
                     </div>
                 </form>

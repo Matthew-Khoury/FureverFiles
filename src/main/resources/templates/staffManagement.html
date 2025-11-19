@@ -61,33 +61,33 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form method="POST" th:action="@{/api/staff/create}">
+                    <form method="POST" th:action="@{/api/staff/create}" th:object="${staff}">
                         <div class="container">
                             <!--Probably will need to delete this id input, keeping to start-->
                             <label for="addUserID" class="form-label">User ID:</label>
-                            <input type="number" id="addUserID" name="userID" class="form-control mb-2" required/>
+                            <input type="number" id="addUserID" th:field="*{userID}" class="form-control mb-2" required/>
 
                             <label for="addUserName" class="form-label">UserName:</label>
-                            <input type="text" id="addUserName" name="userName" class="form-control" required/>
+                            <input type="text" id="addUserName" th:field="*{userName}" class="form-control" required/>
 
                             <label for="addName" class="form-label">Name:</label>
-                            <input type="text" id="addName" name="name" class="form-control" required/>
+                            <input type="text" id="addName" th:field="*{name}" class="form-control" required/>
 
                             <label for="addEmail" class="form-label">Email:</label>
-                            <input type="email" id="addEmail" name="email" class="form-control" required/>
+                            <input type="email" id="addEmail" th:field="*{email}" class="form-control" required/>
 
                             <label for="addPhone" class="form-label">Phone:</label>
-                            <input type="tel" id="addPhone" name="phone" class="form-control" required/>
+                            <input type="tel" id="addPhone" th:field="*{phone}" class="form-control" required/>
 
                             <label for="addRole" class="form-label">Role:</label>
-                            <select id="addRole" name="role" class="form-select" required>
-                                <option value=0>Manager</option>
-                                <option value=1>Employee</option>
-                                <option value=2>Volunteer</option>
+                            <select id="addRole" th:field="*{role}" class="form-select" required>
+                                <option value="MANAGER">Manager</option>
+                                <option value="EMPLOYEE">Employee</option>
+                                <option value="VOLUNTEER">Volunteer</option>
                             </select>
 
                             <label for="addNotificationOptIn" class="form-label">Notification Opt In:</label>
-                            <select id="addNotificationOptIn" name="notificationOptIn" class="form-select" required>
+                            <select id="addNotificationOptIn" th:field="*{notificationOptIn}" class="form-select" required>
                                 <option value="true">Yes</option>
                                 <option value="false">No</option>
                             </select>
@@ -109,36 +109,35 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form method="POST" th:action="@{/api/staff/update}">
+                    <form method="POST" th:action="@{/api/staff/update}" th:object="${staff}">
                         <div class="container">
-                            <!--Probably will need to delete this id input, keeping to start-->
                             <label for="updateUserID" class="form-label">User ID:</label>
-                            <input type="number" id="updateUserID" name="userID" class="form-control mb-2"
+                            <input type="number" id="updateUserID" th:field="*{userID}" class="form-control mb-2"
                                    required/>
 
                             <label for="updateUserName" class="form-label">UserName:</label>
-                            <input type="text" id="updateUserName" name="userName" class="form-control" required/>
+                            <input type="text" id="updateUserName" th:field="*{userName}" class="form-control"/>
 
                             <label for="updateName" class="form-label">Name:</label>
-                            <input type="text" id="updateName" name="name" class="form-control" required/>
+                            <input type="text" id="updateName" th:field="*{name}" class="form-control" />
 
                             <label for="updateEmail" class="form-label">Email:</label>
-                            <input type="email" id="updateEmail" name="email" class="form-control"
-                                   required/>
+                            <input type="email" id="updateEmail" th:field="*{email}" class="form-control"/>
 
                             <label for="updatePhone" class="form-label">Phone:</label>
-                            <input type="tel" id="updatePhone" name="phone" class="form-control" required/>
+                            <input type="tel" id="updatePhone" th:field="*{phone}" class="form-control"/>
 
                             <label for="updateRole" class="form-label">Role:</label>
-                            <select id="updateRole" name="role" class="form-select" required>
-                                <option value=0>Manager</option>
-                                <option value=1>Employee</option>
-                                <option value=2>Volunteer</option>
+                            <select id="updateRole" th:field="*{role}" class="form-select">
+                                <option value=""></option>
+                                <option value="MANAGER">Manager</option>
+                                <option value="EMPLOYEE">Employee</option>
+                                <option value="VOLUNTEER">Volunteer</option>
                             </select>
 
                             <label for="updateNotificationOptIn" class="form-label">Notification Opt In:</label>
-                            <select id="updateNotificationOptIn" name="notificationOptIn" class="form-select"
-                                    required>
+                            <select id="updateNotificationOptIn" th:field="*{notificationOptIn}" class="form-select">
+                                <option value=""></option>
                                 <option value="true">Yes</option>
                                 <option value="false">No</option>
                             </select>
@@ -160,10 +159,10 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form method="POST" th:action="@{/api/staff/delete}">
+                    <form method="POST" th:action="@{/api/staff/delete}" th:object="${staff}">
                         <div class="container">
                             <label for="deleteUserID" class="form-label">User ID:</label>
-                            <input type="number" id="deleteUserID" name="userID" class="form-control mb-2"
+                            <input type="number" id="deleteUserID" th:field="*{userID}" class="form-control mb-2"
                                    required/>
                             <button type="submit" class="btn btn-primary mt-3">Delete Staff</button>
                         </div>

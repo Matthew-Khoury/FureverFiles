@@ -11,7 +11,6 @@ import lombok.*;
 public class Staff {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long userID;
 
     String userName;
@@ -29,6 +28,6 @@ public class Staff {
 
     String errorMessage;
 
-    boolean notificationOptIn;
+    Boolean notificationOptIn;
 
 }

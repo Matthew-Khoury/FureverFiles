@@ -40,8 +40,8 @@ public class StaffController {
     }
 
     @PostMapping("/delete")
-    public String deleteStaff(@RequestParam Long id) throws SQLException {
-        staffService.deleteStaff(id);
+    public String deleteStaff(@RequestParam Long userID) throws SQLException {
+        staffService.deleteStaff(userID);
         return "redirect:/api/staff";
     }
 
