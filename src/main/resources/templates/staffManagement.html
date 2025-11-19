@@ -28,14 +28,26 @@
                 <th>Email</th>
                 <th>Phone</th>
                 <th>Role</th>
-                <th>Last Login</th>
                 <th>Current Action</th>
                 <th>Error Message</th>
                 <th>Notification Opt In</th>
                 <th>Username</th>
             </tr>
             </thead>
-            <tbody></tbody>
+
+            <tbody>
+            <tr th:each="s : ${staffs}">
+                <td th:text="${s.userID}"></td>
+                <td th:text="${s.name}"></td>
+                <td th:text="${s.email}"></td>
+                <td th:text="${s.phone}"></td>
+                <td th:text="${s.role}"></td>
+                <td th:text="${s.currentAction}"></td>
+                <td th:text="${s.errorMessage}"></td>
+                <td th:text="${s.notificationOptIn}"></td>
+                <td th:text="${s.userName}"></td>
+            </tr>
+            </tbody>
         </table>
     </div>
 
@@ -162,44 +174,5 @@
     </div>
     <div th:replace="~{fragments/footer :: footer}"></div>
 </div>
-
-<!-- Call API and show table -->
-<script>
-    async function loadStaff() {
-        try {
-            const res = await fetch("http://localhost:8080/api/staff/all");
-            if (!res.ok) throw new Error("Failed to load staff from API");
-
-            const staff = await res.json();
-            const table = document.getElementById("staffTable");
-            const tbody = table.querySelector("tbody");
-            tbody.innerHTML = "";
-
-            staff.forEach(a => {
-                tbody.insertAdjacentHTML("beforeend", `
-                        <tr>
-                            <td>${a.userID || ""}</td>
-                            <td>${a.name || ""}</td>
-                            <td>${a.email || ""}</td>
-                            <td>${a.phone || ""}</td>
-                            <td>${a.role || ""}</td>
-                            <td>${a.lastLogin || ""}</td>
-                            <td>${a.currentAction || ""}</td>
-                            <td>${a.errorMessage || ""}</td>
-                            <td>${a.notificationOptIn || ""}</td>
-                            <td>${a.userName || ""}</td>
-                        </tr>
-                    `);
-            });
-
-            table.style.display = staff.length ? "table" : "none";
-        } catch (err) {
-            alert("Error: " + err.message);
-        }
-    }
-
-    // Load table automatically on page load
-    window.addEventListener("DOMContentLoaded", loadStaff);
-</script>
 </body>
 </html>

@@ -22,7 +22,7 @@ public class StaffController {
 
     @GetMapping
     public String showStaffManagement(Model model) {
-        model.addAttribute("staff", staffService.getAllStaff());
+        model.addAttribute("staffs", staffService.getAllStaff());
         model.addAttribute("staff", new Staff());
         return "staffManagement"; // Thymeleaf template
     }
