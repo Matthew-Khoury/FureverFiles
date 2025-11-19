@@ -16,7 +16,6 @@ import java.time.LocalDate;
 public class Adoption {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "adoption_id")
     Long id;
 
@@ -34,7 +33,7 @@ public class Adoption {
     @Enumerated(EnumType.STRING)
     AnimalStatus animalStatus;
 
-    @Column(name = "adoption_date")
+    @Column(name = "adoption_date", nullable = true)
     LocalDate adoptionDate;
 
 }
