@@ -10,6 +10,6 @@ import java.util.List;
 @Repository
 public interface AdoptionRepository extends JpaRepository<Adoption, Long>, AdoptionRepositoryCustom {
 
-    List<Adoption> id(Long id);
+    List<Adoption> findAllByOrderByIdAsc();
 
 }

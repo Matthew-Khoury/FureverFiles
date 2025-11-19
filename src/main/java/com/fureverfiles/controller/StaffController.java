@@ -21,7 +21,7 @@ public class StaffController {
     private final StaffService staffService;
 
     @GetMapping
-    public String showStaffManagement(Model model) {
+    public String showStaffManagement(Model model) throws SQLException {   // <-- added throws SQLException
         model.addAttribute("staffs", staffService.getAllStaff());
         model.addAttribute("staff", new Staff());
         return "staffManagement"; // Thymeleaf template
@@ -53,7 +53,7 @@ public class StaffController {
 
     @ResponseBody
     @GetMapping("/all")
-    public List<Staff> getAllStaff() {
+    public List<Staff> getAllStaff() throws SQLException {   // <-- added throws SQLException
         return staffService.getAllStaff();
     }
 

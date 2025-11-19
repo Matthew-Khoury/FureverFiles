@@ -68,7 +68,7 @@ public class AdopterServiceImpl implements AdopterService {
     }
 
     @Override
-    public List<Adopter> getAllAdopters() {
-        return adopterRepository.findAll();
+    public List<Adopter> getAllAdopters() throws SQLException {
+        return adopterRepository.findAllByOrderByIdAsc();
     }
 }

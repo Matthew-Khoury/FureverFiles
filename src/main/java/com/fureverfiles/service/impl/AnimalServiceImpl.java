@@ -71,6 +71,6 @@ public class AnimalServiceImpl implements AnimalService {
 
     @Override
     public List<Animal> getAllAnimals() {
-        return animalRepository.findAll();
+        return animalRepository.findAllByOrderByIdAsc();
     }
 }

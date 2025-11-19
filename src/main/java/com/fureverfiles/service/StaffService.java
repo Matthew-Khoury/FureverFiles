@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface StaffService {
 
-    List<Staff> getAllStaff();
+    List<Staff> getAllStaff() throws SQLException;
 
     void createStaff(Staff staff) throws SQLException;
 

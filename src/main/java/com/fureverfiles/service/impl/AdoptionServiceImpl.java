@@ -111,6 +111,6 @@ public class AdoptionServiceImpl implements AdoptionService {
 
     @Override
     public List<Adoption> getAllAdoptions() {
-        return adoptionRepository.findAll();
+        return adoptionRepository.findAllByOrderByIdAsc();
     }
 }
