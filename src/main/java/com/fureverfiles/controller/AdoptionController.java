@@ -1,7 +1,9 @@
 package com.fureverfiles.controller;
 
 import com.fureverfiles.model.Adoption;
+import com.fureverfiles.service.AdopterService;
 import com.fureverfiles.service.AdoptionService;
+import com.fureverfiles.service.AnimalService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,11 +18,15 @@ import java.util.List;
 public class AdoptionController {
 
     private final AdoptionService adoptionService;
+    private final AnimalService animalService;
+    private final AdopterService adopterService;
 
     @GetMapping
     public String showAdoptionManagement(Model model) throws SQLException {
         model.addAttribute("adoptions", adoptionService.getAllAdoptions());
         model.addAttribute("adoption", new Adoption());
+        model.addAttribute("animals", animalService.getAllAnimals());
+        model.addAttribute("adopters", adopterService.getAllAdopters());
         return "adoptionManagement"; // Thymeleaf template
     }
 
