@@ -2,25 +2,26 @@
 <html lang="en">
 <head>
     <title>Animal Catalog</title>
+    <link rel="icon" type="image/x-icon" th:href="@{/images/paw_print.ico}">
 </head>
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
 
 <div class="p-3">
-    <h3>Animal Catalog</h3>
+    <h3 class="ms-2">Animal Catalog</h3>
 
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAnimalModal">
+    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#addAnimalModal">
         Add Animal
     </button>
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#updateAnimalModal">
+    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#updateAnimalModal">
         Update Animal
     </button>
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#deleteAnimalModal">
+    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#deleteAnimalModal">
         Delete Animal
     </button>
 
     <!-- Show Animal Table -->
-    <div class="m-4">
+    <div class="m-2">
         <table class="table table-striped table-bordered">
             <thead>
             <tr>

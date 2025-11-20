@@ -1,13 +1,19 @@
 body {
     background-color: #212529; /* Bootstrap dark background */
     color: white;
-}
-
-/*Not in use anymore, leaving for later styling reference*/
-.centered-content{
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    min-height: 100vh;
+}
+
+.centered{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    height: auto
+    text-align: center;
+}
+
+.white-icon {
+    filter: brightness(0) invert(1);
 }

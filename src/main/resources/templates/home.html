@@ -1,61 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <title>Home</title>
-    </head>
-    <body>
-    <div th:replace="~{fragments/header :: header}"></div>
-        <div class="p-3">
-            <h1>This is the home page!!</h1>
+<head>
+    <title>Home</title>
+    <link rel="icon" type="image/x-icon" th:href="@{/images/paw_print.ico}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="p-3 centered">
+    <!--    Login -->
+    <div th:if="${session.currentUserRole == null}">
+        <h2 class="m-4">Welcome to FurEver Files!</h2>
+        <h4 class="m-2">Login to get started. </h4>
+        <button th:if="${session.currentUserRole == null}" type="button" class="btn btn-success m-4"
+                data-bs-toggle="modal"
+                data-bs-target="#loginModal">
+            Login
+        </button>
+    </div>
 
-            <div th:if="${session.currentUserRole == 'VOLUNTEER'}">
-                <p>Welcome, volunteer!</p>
+    <!--    Logout-->
+    <div th:if="${session.currentUserRole == 'VOLUNTEER'}" class="m-4">
+        <h2>Welcome, volunteer!</h2>
+    </div>
+
+    <div th:if="${session.currentUserRole == 'EMPLOYEE'}" class="m-4">
+        <h2>Welcome, employee!</h2>
+    </div>
+
+    <div th:if="${session.currentUserRole == 'MANAGER'}" class="m-4">
+        <h2>Welcome, management!</h2>
+    </div>
+    <form th:if="${session.currentUserRole != null}" action="/logout" method="get">
+        <button type="submit" class="btn btn-danger m-4">
+            Logout
+        </button>
+    </form>
+</div>
+
+<!-- login pop up-->
+<div class="modal" id="loginModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Login</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-
-            <div th:if="${session.currentUserRole == 'EMPLOYEE'}">
-                <p>Welcome, employee!</p>
-            </div>
-
-            <div th:if="${session.currentUserRole == 'MANAGEMENT'}">
-                <p>Welcome, management!</p>
-            </div>
-
-            <!-- Button trigger modal -->
-            <button th:if="${session.currentUserRole == null}" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginModal">
-                Click to login
-            </button>
-
-            <!-- login pop up-->
-            <div class="modal" id ="loginModal" tabindex="-1">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title">Login</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <form method="POST" th:action="@{/api/staff/login}">
-                                <div class="container">
-                                    <label for="username" class="form-label">Username:</label>
-                                    <input type="text" id="username" name="username" class="form-control"/>
-                                    <label for="password" class="form-label">Password:</label>
-                                    <input type="password" id="password" name="password" class="form-control mb-3"/>
-                                    <button type="submit" class="btn btn-primary">Login</button>
-                                </div>
-                            </form>
-                        </div>
+            <div class="modal-body">
+                <form method="POST" th:action="@{/api/staff/login}">
+                    <div class="container">
+                        <label for="username" class="form-label">Username:</label>
+                        <input type="text" id="username" name="username" class="form-control"/>
+                        <label for="password" class="form-label">Password:</label>
+                        <input type="password" id="password" name="password" class="form-control mb-3"/>
+                        <button type="submit" class="btn btn-primary">Login</button>
                     </div>
-                </div>
+                </form>
             </div>
-
-            <!-- log out -->
-            <form th:if="${session.currentUserRole != null}" action="/logout" method="get" class="d-inline">
-                <button type="submit" class="btn btn-danger">
-                    Logout
-                </button>
-            </form>
-
         </div>
-        <div th:replace="~{fragments/footer :: footer}"></div>
-    </body>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
 </html>
