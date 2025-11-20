@@ -10,13 +10,16 @@
 <div class="p-3">
     <h3 class="ms-2">Adoption Management</h3>
 
-    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#addAdoptionModal">
+    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#addAdoptionModal"
+            th:if="${currentUserRole == 'MANAGER'}">
         Add Adoption
     </button>
-    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#updateAdoptionModal">
+    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#updateAdoptionModal"
+            th:if="${currentUserRole == 'MANAGER'}">
         Review Adoption
     </button>
-    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#deleteAdoptionModal">
+    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#deleteAdoptionModal"
+            th:if="${currentUserRole == 'MANAGER'}">
         Delete Adoption
     </button>
 

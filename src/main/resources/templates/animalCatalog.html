@@ -16,7 +16,8 @@
     <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#updateAnimalModal">
         Update Animal
     </button>
-    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#deleteAnimalModal">
+    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#deleteAnimalModal"
+            th:if="${currentUserRole == 'MANAGER'}">
         Delete Animal
     </button>
 

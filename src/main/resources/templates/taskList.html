@@ -9,13 +9,15 @@
 <div class="p-3">
     <h3 class="ms-2">Task List</h3>
 
-    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#addTaskModal"
+            th:if="${currentUserRole == 'MANAGER'}">
         Add task
     </button>
     <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#updateTaskModal">
         Update task
     </button>
-    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#deleteTaskModal">
+    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#deleteTaskModal"
+            th:if="${currentUserRole == 'MANAGER'}">
         Delete task
     </button>
 

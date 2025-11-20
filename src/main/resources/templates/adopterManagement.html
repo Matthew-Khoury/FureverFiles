@@ -16,7 +16,8 @@
     <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#updateAdopterModal">
         Update adopter
     </button>
-    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#deleteAdopterModal">
+    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#deleteAdopterModal"
+            th:if="${currentUserRole == 'MANAGER'}">
         Delete adopter
     </button>
 
