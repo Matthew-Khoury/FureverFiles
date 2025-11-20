@@ -77,7 +77,7 @@
                             <input type="email" id="addEmail" th:field="*{email}" class="form-control" required/>
 
                             <label for="addPhone" class="form-label">Phone:</label>
-                            <input type="tel" id="addPhone" th:field="*{phone}" class="form-control" required/>
+                            <input pattern="[0-9]{10}" type="tel" id="addPhone" th:field="*{phone}" class="form-control" required/>
 
                             <label for="addRole" class="form-label">Role:</label>
                             <select id="addRole" th:field="*{role}" class="form-select" required>
