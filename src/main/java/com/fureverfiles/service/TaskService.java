@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface TaskService {
 
-    List<Task> getAllTasks();
+    List<Task> getAllTasks() throws SQLException;
 
     void createTask(Task task) throws SQLException;
 
