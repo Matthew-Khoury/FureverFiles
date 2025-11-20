@@ -18,7 +18,7 @@ public class TaskController {
     private final TaskService taskService;
 
     @GetMapping
-    public String showTaskList(Model model) {
+    public String showTaskList(Model model) throws SQLException {   // <-- added
         model.addAttribute("tasks", taskService.getAllTasks());
         model.addAttribute("task", new Task());
         return "taskList"; // Thymeleaf template
@@ -50,7 +50,7 @@ public class TaskController {
 
     @ResponseBody
     @GetMapping("/all")
-    public List<Task> getAllTasks() {
+    public List<Task> getAllTasks() throws SQLException {   // <-- added
         return taskService.getAllTasks();
     }
 }

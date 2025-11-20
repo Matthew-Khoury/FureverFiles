@@ -23,7 +23,7 @@ public class StaffServiceImpl implements StaffService {
     private static final String MANAGER_PASSWORD = "manager789";
 
     @Override
-    public List<Staff> getAllStaff() throws SQLException {
+    public List<Staff> getAllStaff() {
         return staffRepository.findAllByOrderByUserIDAsc();
     }
 
