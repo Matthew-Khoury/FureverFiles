@@ -13,7 +13,7 @@
             th:if="${currentUserRole == 'MANAGER'}">
         Add task
     </button>
-    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#updateTaskModal">
+    <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#updateTaskModal" th:if="${currentUserRole == 'MANAGER' || currentUserRole == 'EMPLOYEE'}">
         Update task
     </button>
     <button type="button" class="btn btn-primary m-2" data-bs-toggle="modal" data-bs-target="#deleteTaskModal"
